@@ -381,7 +381,7 @@ The IoC container in MvvmCross is designed to be quite lightweight and is target
 If you need more advanced/complex functionality, then you may need to use a different provider or a different approach - some suggestions for this are discussed in: http://stackoverflow.com/questions/16514691/child-containers-in-mvvmcross-ioc
 
 
-## What if... I want to mix Dynamic and Singleton types
+### What if... I want to mix Dynamic and Singleton types
 
 If you use constructor injection, then for each dependency you can only ever receive a single instance. In some cases this may not be what you want. 
 

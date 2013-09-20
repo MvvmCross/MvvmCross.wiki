@@ -104,7 +104,22 @@ protected override void AdditionalSetup()
 }
 ```
 
+If you are also using object based navigation - e.g. `ShowViewModel<MyViewModel>(new { id = 12 })` - then you may also need to register an `IMvxStringToTypeParser` parser to facilitate this:
 
+```csharp
+
+protected MockDispatcher MockDispatcher { get; private set; }
+
+protected override void AdditionalSetup() 
+{
+       MockDispatcher = new MockDispatcher();
+       Ioc.RegisterSingleton<IMvxViewDispatcher>(MockDispatcher);
+       Ioc.RegisterSingleton<IMvxMainThreadDispatcher>(MockDispatcher);
+
+       // for navigation parsing
+       Ioc.RegisterSingleton<IMvxStringToTypeParser>(new MvxStringToTypeParser());
+}
+```
 
 ## Links and other references
 

@@ -326,6 +326,8 @@ Then within your custom presenters (on each platform) you need to handle this ch
 - On iOS you can access and manipulate the `ViewControllers[]` array on a `UINavigationController`
 - On Android.... you may struggle more - you may find it harder to implement this type of functionality. for some background on this, see questions and answers like http://stackoverflow.com/questions/3007998/on-logout-clear-activity-history-stack-preventing-back-button-from-opening-l
 
+**Note:** Because of the problems with accessing and manipulating the Android backstack, it's very common for developers to workaround this topic by using combinations of `NoHistory=true` flags on their `Activity`s and using Intent flags like `ActivityFlags.ClearTop` in custom presenters. Sadly, this is just necessary sometimes to achieve the UI flow you want to on the app. 
+
 ##What if I don't want 'Pages'?
 
 There are variations on this, especially for `Tab`bed or `Pivot`ing user interfaces; for `Modal` views; for `Hamburger` menus, for `Dialog`s; and for `Split` displays. For using these alternatives, see http://slodge.blogspot.co.uk/2013/06/presenter-roundup.html.

@@ -199,8 +199,40 @@ To override MvvmCross' IoC, you can:
 - finally, you can override `IMvxIoCProvider CreateIocProvider()` in your `Setup` class to return your IoC provider
  
 
+##Providing additional View and ViewModel Assemblies
 
-##Overriding ViewModel Location
+The default MvvmCross ViewModel Locator looks for:
+
+- Views in the Assembly containing Setup.cs
+- ViewModels in the Assembly containing App.cs
+
+If you wish to add additional View and ViewModel assemblies, then you can do this using overrides in Setup:
+
+        protected override Assembly[] GetViewAssemblies()
+        {
+            var list = new List<Assembly>();
+            list.AddRange(base.GetViewAssemblies());
+            list.Add(typeof(SomeTypeFromAdditionalViewAssembly1).Assembly);
+            list.Add(typeof(SomeTypeFromAdditionalViewAssembly2).Assembly);
+            list.Add(typeof(SomeTypeFromAdditionalViewAssembly3).Assembly);
+            // ...
+            return list.ToArray();
+        }
+
+        protected override Assembly[] GetViewModelAssemblies()
+        {
+            var list = new List<Assembly>();
+            list.AddRange(base.GetViewModelAssemblies());
+            list.Add(typeof(SomeTypeFromAdditionalViewModelAssembly1).Assembly);
+            list.Add(typeof(SomeTypeFromAdditionalViewModelAssembly2).Assembly);
+            list.Add(typeof(SomeTypeFromAdditionalViewModelAssembly3).Assembly);
+            // ...
+            return list.ToArray();
+        }
+
+**Note**: for WindowsPhone only, if you load Views from any Assembly other than the main one, then you need to add a `MvxPhoneViewAttribute` to each of those Views in order to help MvvmCross work out the Xaml Url for the View. For example, if the `SpecialLoginView` is a Xaml page located in the `SubViews` folder of the `MyOrg.Satellite.ExtraViews` assembly then you will need to add the attribute: `[MvxPhoneView("/MyOrg.Satellite.ExtraView;component/SubViews/BlockedUsers.xaml")]`
+
+##Overriding ViewModel Location/Construction
 
 By default, MvvmCross builds a new `ViewModel` every time one is requested and uses the `CIRS` sequence - Construction-Init-ReloadState-Start - to initialize that `ViewModel`.
 
@@ -441,10 +473,10 @@ To do this they can instead:
 
 - provide a concrete type of the ViewModel where one is specified - e.g. as:
     
-	public new DetailViewModel ViewModel
+        public new DetailViewModel ViewModel
         {
-             get { return base.ViewModel as DetailViewModel; }
-             set { base.ViewModel = value; }
+            get { return base.ViewModel as DetailViewModel; }
+            set { base.ViewModel = value; }
         }
 
 - or provide an explicit type of the ViewModel specified using an `MvxViewForAttribute`

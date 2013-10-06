@@ -1199,6 +1199,22 @@ Bitmap Plugin - Android and WindowsStore - https://github.com/orangebit/mvvmcros
 ### James Montemagno 
 Settings - Android, iOS, WindowsPhone and WindowsStore - https://github.com/ceton/Mvx.Plugins.Settings
 
+### Cheesebaron
+
+Several great plugins in: https://github.com/Cheesebaron/Cheesebaron.MvxPlugins
+
+- AppId - local device info
+- AzureAccessControl - authenticate using ACS
+- SMS - send text messages from your apps
+- Settings - enhancements on James' plugin above
+- SimpleWebToken - claim tokens - for use with ACS above
+
+### BrianChance
+
+User interactions - https://github.com/brianchance/MvvmCross-UserInteraction
+
+Really simple, easy, beautiful ways to show a message box or to collect user input from your ViewModels
+
 ### GoodVibrations
 
 This sample project is in https://github.com/slodge/MvvmCross-Tutorials/tree/master/GoodVibrations

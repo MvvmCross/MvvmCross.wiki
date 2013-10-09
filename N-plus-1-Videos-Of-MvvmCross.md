@@ -358,4 +358,42 @@
     *   [Add the plugin to the UI projects](http://www.youtube.com/watch?feature=player_detailpage&amp;v=8-5XQlcVj2Y&amp;t=424s)
     *   [Method Binding Plugin](http://www.youtube.com/watch?feature=player_detailpage&amp;v=8-5XQlcVj2Y&amp;t=1134s)    
     
+*   [N=37 : Maps and Zombies Part 1 &#8211; N+1 Vids of MvvmCross](http://www.youtube.com/watch?v=wpPXrwjgdSU&amp;feature=c4-overview&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w) ([Blog Post](http://slodge.blogspot.co.uk/2013/09/n37-maps-and-zombies-part-1-n1-days-of.html))
+
+    *   **[PCL Project](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=33)**
+    *   [**iOS Project**](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=451)
+    *   [MKMapView](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=451)
+    *   [MKMapViewDelegate](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=502)
+    *   [MKAnnotation](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=667)
+    *   [Binding the annotation to the location](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=798)
+    *   [WillChangeValue , DidChangeValue](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=962)
+    *   [Animating pin movement](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=1394)
+    *   [Setting image for the pin](http://www.youtube.com/watch?feature=player_detailpage&amp;list=UUdrRo2Ey-Np0sswKc_zhq2w&amp;v=wpPXrwjgdSU;t=1716)
+
+*   [N=38 : More Zombies and Map on iOS](http://www.youtube.com/watch?v=JtXXmS3oHHY&amp;feature=em-uploademail) ([Blog Post](http://slodge.blogspot.com.au/2013/09/n38-more-maps-and-more-zombies.html))
+
+    *   [SecondViewModel : two-way binding](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY#t=131)
+    *   [SecondView](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=269)
+    *   [Make an annotation draggable](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=347)
+    *   [ThirdViewModel : collection](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=750)
+    *   [InvokeOnMainThread](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=859)
+    *   [ThirdView](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=1149)
+    *   [MvxAnnotationManager](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=1219)
+    *   [FourthViewModel : other bindings](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=1728)
+    *   [FillBindingNames](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=2336)
+    *   [FifthViewModel : two way update](http://www.youtube.com/watch?feature=player_detailpage&amp;v=JtXXmS3oHHY;t=2516)
+
+*   [N=39 : CrossLight &#8211; bring your own Mvvm framework on Xamarin](http://www.youtube.com/watch?v=irUgRmFlVf0&amp;feature=em-uploademail) ([Blog Post](http://slodge.blogspot.com.au/2013/09/n39-crosslight-on-xamariniosmonotouch.html))
+
+    *   [MvvmCross Core](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=44)
+    *   [Setup Class](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=98)
+    *   [MvxSimpleIoCContainer](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=174)
+    *   [MvxTouchBindingBuilder](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=218)
+    *   [ViewModel](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=300)
+    *   [Setup Bindings](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=413)
+    *   [IMvxBindingContext](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=451)
+    *   [IMvxBindable](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=585)
+    *   [ICommand Class](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=652)
+    *   [Binding in the view controller](http://www.youtube.com/watch?feature=player_detailpage&amp;v=irUgRmFlVf0;t=817)
+
 Credit: this index borrowed from the excellent and amazing http://mvvmcross.wordpress.com/ converted to markdown using http://domchristie.github.io/to-markdown/

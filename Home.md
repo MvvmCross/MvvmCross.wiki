@@ -15,14 +15,14 @@ Samples and Videos:
 
 The Tip Calc tutorial:
 
-*   **[A first app](/slodge/MvvmCross/wiki/v3-02-00-Tip-Calc-A-first-app)**
-*   **[The Core Project](/slodge/MvvmCross/wiki/v3-02-01-Tip-Calc---The-Core-Project)**
-*   **[A Xamarin.Android UI project](/slodge/MvvmCross/wiki/v3-02-03-Tip-Calc-A-Xamarin.Android-UI-project)**
-*   **[A Xamarin.iOS UI project](/slodge/MvvmCross/wiki/v3-02-04-Tip-Calc-A-Xamarin.iOS-UI-project)**
-*   **[A Windows Phone UI Project](/slodge/MvvmCross/wiki/v3-02-05-Tip-Calc-A-Windows-Phone-UI-Project)**
-*   **[A Windows Store Project](/slodge/MvvmCross/wiki/v3-02-06-Tip-Calc-Windows-Store-Project)**
-*   **[A Wpf UI Project](/slodge/MvvmCross/wiki/v3-02-07-Tip-Calculator-A-Wpf-UI-Project)**
-*   **[Tip Calculator -  A recap](/slodge/MvvmCross/wiki/v3-02-10-Tip-Calculator---A-recap)**
+*   **[A first app](/slodge/MvvmCross/wiki/Tip-Calc-A-first-app)**
+*   **[The Core Project](/slodge/MvvmCross/wiki/Tip-Calc---The-Core-Project)**
+*   **[A Xamarin.Android UI project](/slodge/MvvmCross/wiki/Tip-Calc-A-Xamarin.Android-UI-project)**
+*   **[A Xamarin.iOS UI project](/slodge/MvvmCross/wiki/Tip-Calc-A-Xamarin.iOS-UI-project)**
+*   **[A Windows Phone UI Project](/slodge/MvvmCross/wiki/Tip-Calc-A-Windows-Phone-UI-Project)**
+*   **[A Windows Store Project](/slodge/MvvmCross/wiki/Tip-Calc-Windows-Store-Project)**
+*   **[A Wpf UI Project](/slodge/MvvmCross/wiki/Tip-Calculator-A-Wpf-UI-Project)**
+*   **[Tip Calculator -  A recap](/slodge/MvvmCross/wiki/Tip-Calculator---A-recap)**
 
 General articles:
 

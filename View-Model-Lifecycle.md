@@ -133,7 +133,7 @@ or:
     }
 
 
-Note that multiple calls can be used together if required. This allows for some separation of logic in your code:
+Note that multiple calls can be used together if required. This allows for some separation of logic in your code. However, the separate objects cannot share field names and generally this approach is confusing... so is not really recommended:
 
     public class DetailViewModel : MvxViewModel
     {

@@ -1209,6 +1209,11 @@ Several great plugins in: https://github.com/Cheesebaron/Cheesebaron.MvxPlugins
 - Settings - enhancements on James' plugin above
 - SimpleWebToken - claim tokens - for use with ACS above
 
+### Geoffrey Huntley
+
+- [FaceTime](https://github.com/ghuntley/Ghuntley.MvxPlugins.FaceTime) - iOS plugin that provides a way to initiate FaceTime video calls from the ViewModel.
+
+
 ### BrianChance
 
 User interactions - https://github.com/brianchance/MvvmCross-UserInteraction

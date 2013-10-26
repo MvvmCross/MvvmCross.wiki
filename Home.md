@@ -59,7 +59,7 @@ For more information please also see:
 
 Questions and support:
 
-  * on StackOverflow - http://stackoverflow.com/questions/tagged/mvvmcross
+  * on StackOverflow - http://stackoverflow.com/questions/tagged/mvvmcross?sort=newest
   * on Xamarin forums - http://forums.xamarin.com/search?Search=mvvmcross
 
 Contact - but **no** open-source technical questions via these channels please:

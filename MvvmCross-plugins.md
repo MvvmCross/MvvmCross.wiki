@@ -41,7 +41,7 @@ Each plugin load is normally initiated from a bootstrap class. These bootstrap c
     {
     }
 
-During the early stages of `Initialise` within the `Setup` of your app, MvvmCross uses Reflection on your UI Assembly to enumerate these BootStrap actions. For each one found, MvvmCross creates an instance and then calls `Run` on that instance. For an `MvxPluginBootstrapAction` this causes the Bootstrap to look for the `IMvxPluginManager` and to request the load of a specific plugin.
+During the early stages of `Initialize` within the `Setup` of your app, MvvmCross uses Reflection on your UI Assembly to enumerate these BootStrap actions. For each one found, MvvmCross creates an instance and then calls `Run` on that instance. For an `MvxPluginBootstrapAction` this causes the Bootstrap to look for the `IMvxPluginManager` and to request the load of a specific plugin.
 
 **Note:** on AoT platforms (i.e. MonoTouch/Xamarin.iOS) the bootstrap class used is slightly different - to assist the AoT process, it references classes from both the PCL and the platform specific Assemblies for the plugin like:
 

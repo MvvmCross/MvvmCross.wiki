@@ -175,7 +175,7 @@ On iOS, we need to replace the normal `AppDelegate.cs` class with an `MvxApplica
 
 An initial replacement looks like:
 
-  using MonoTouch.Foundation;
+	using MonoTouch.Foundation;
 	using MonoTouch.UIKit;
 	using Cirrious.CrossCore;
 	using Cirrious.MvvmCross.Touch.Platform;

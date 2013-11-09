@@ -210,7 +210,8 @@ Because these Xaml `IValueConverter` interfaces are not 100% identical to each o
 The steps to do this are similar on each Windows platform:
 
 - for each `IMvxValueConverter` class, e.g. for 
-  
+ 
+``` 
        public class TheTruthValueConverter 
            : MvxValueConverter<bool, string> 
        { 
@@ -219,22 +220,28 @@ The steps to do this are similar on each Windows platform:
 				return value ? "Yay" : "Nay";
 			} 
        }
+```
 
 - in your UI project, create a 'native' wrapper using the `MvxNativeValueConverter` class:
 
+```
        public class TheNativeTruthValueConverter
        		: MvxNativeValueConverter<TheTruthValueConverter>
        {
        }
+```
 
 - in your Xaml, include an instance of your ValueConverter as a static resource - this can be done in the `Resources` at App, Page or Control Xaml level, e.g.:
 
+```
        <converters:TheNativeTruthValueConverter x:Key="TheTruth" />
+```
        
 - now your converter can be used - e.g.:
 
+```
        <TextBlock Text="{Binding HasAccepted, Converter={StaticResource TheTruth}}" />
-
+```
 
 ### Using Value Converters in Windows (Tibet binding)
 

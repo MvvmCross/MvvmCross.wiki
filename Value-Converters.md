@@ -33,12 +33,12 @@ To implement a ValueConverter from the 'raw interface' you could implement somet
 
      public class PlusOneValueConverter : IMvxValueConverter
      {
-         public object Convert(object value, Type targetType, CultureInfo culture, object parameter)
+         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
          {
              return ((int)value) + 1;
          }
          
-         public object ConvertBack(object value, Type targetType, CultureInfo culture, object parameter)
+         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
          {
              return ((int)value) - 1;
          }
@@ -56,7 +56,7 @@ For example, a value converter for converting `DateTime`s in the ViewModel to 't
 
     public class MyTimeAgoValueConverter : MvxValueConverter<DateTime, string>
     {
-        protected override string Convert(DateTime value, Type targetType, CultureInfo cultureInfo, object parameter)
+        protected override string Convert(DateTime value, Type targetType, object parameter, CultureInfo cultureInfo)
         {
             var timeAgo = DateTime.UtcNow - value;
             if (timeAgo.TotalSeconds < 30)

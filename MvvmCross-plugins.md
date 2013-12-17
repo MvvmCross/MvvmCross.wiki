@@ -1233,3 +1233,10 @@ The BallControl sample provides several examples of Plugins.
 Most notably, BallControl includes a sample Bluetooth plugin for controlling Sphero Bluetooth robots.
 
 Unfortunately, the source code for BallControl has gotten a little 'uncared for' recently - the update to v3 hasn't really been fully completed. However, the v3 branch does at least illustrate a real app with real plugins - see https://github.com/slodge/BallControl/tree/hotTuna.
+
+
+### Controls Navigation
+
+Allows placing multiple ViewModels in the same View as Controls, creating composite views. That allows you to have the same viewmodels for a mobile and tablet or desktop App.
+
+https://github.com/ChristianRuiz/MvvmCross-ControlsNavigation

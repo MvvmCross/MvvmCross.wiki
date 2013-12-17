@@ -914,7 +914,7 @@ To use the Json APIs, you must have an `IMvxJsonConverter` implementation availa
     
     var client = Mvx.Resolve<IMvxJsonRestClient>();
     client.MakeRequestFor<PersonAddResult>(request,
-         (MakeDecodedRestResponse<PersonAddResult> response) => {
+         (MvxDecodedRestResponse<PersonAddResult> response) => {
              // do something with the response.StatusCode and response.Result
          },
          error => {

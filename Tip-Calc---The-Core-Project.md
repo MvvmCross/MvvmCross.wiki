@@ -61,7 +61,7 @@ Within this folder create an implementation of this interface:
     {
         public double TipAmount(double subTotal, int generosity)
         {
-            return subTotal * ((double)generosity))/100.0;
+            return subTotal * ((double)generosity)/100.0;
         }
     }
 

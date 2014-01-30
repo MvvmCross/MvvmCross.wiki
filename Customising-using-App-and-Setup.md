@@ -19,7 +19,7 @@ Typically App.cs provides only initialization of:
 
 ## Setup.cs
 
-Internally the `Setup` bootstrapper performa many steps. 
+Internally the `Setup` bootstrapper performs many steps. 
 
 You can see most of them in the MvxSetup.cs class source which includes a sequence like this:
 

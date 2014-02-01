@@ -365,16 +365,6 @@ Alternatively, you may be able to organise a hybrid situation - where two IoC/Se
 
 ### What if... I want to use Property Injection as an IoC mechanism?
 
-<strike>There is an example Property Injection implementation for IoC provided.
-
-This can be initialised using a Setup override of:
-
-      protected override IMvxIoCProvider CreateIocProvider()
-      {
-          return MvxPropertyInjectingIoCContainer.Initialise();
-      }
-</strike>
-
 From v3.1 of MvvmCross, Property Injection is supported in the default IoC container.
 
 To enable this injection, you need to change your app `Setup` so that it overrides `CreateIocOptions()`

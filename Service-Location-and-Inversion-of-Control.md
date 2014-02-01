@@ -448,11 +448,15 @@ For example:
         public interface IA { }
         public interface IB { }
         public class A : IA
-        { public A(IB b) { } }
+        { 
+           public A(IB b) { } 
+        }
         public class B : IB
-        { public B(IA a) { } }
+        {
+           public B(IA a) { } 
+        }
 
-At runtime, by default MvvmCross's Ioc will throw an `MvxIoCResolveException` from `Resolve` or return `false from `TryResolve` if it detects recursion has occurred.
+At runtime, by default MvvmCross's Ioc will throw an `MvxIoCResolveException` from `Resolve` or return `false` from `TryResolve` if it detects recursion has occurred.
 
 Generally in this situation you need to refactor your code to remove the circular dependency - for example see one suggestion in [http://stackoverflow.com/questions/1453128/is-there-a-good-proper-way-of-solving-the-dependency-injection-loop-problem-in-t/1453242#1453242](Stack Overflow) - other stackoverflow Q&As may also help.
 

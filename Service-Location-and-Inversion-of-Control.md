@@ -363,9 +363,9 @@ If you want to replace the MvvmCross implementation, then you'll need to:
 
 Alternatively, you may be able to organise a hybrid situation - where two IoC/ServiceLocation systems exist side-by-side.
 
-### What if... I want to use Property Injection as an IoC mechanism
+### What if... I want to use Property Injection as an IoC mechanism?
 
-There is an example Property Injection implementation for IoC provided.
+<strike>There is an example Property Injection implementation for IoC provided.
 
 This can be initialised using a Setup override of:
 
@@ -373,6 +373,109 @@ This can be initialised using a Setup override of:
       {
           return MvxPropertyInjectingIoCContainer.Initialise();
       }
+</strike>
+
+From v3.1 of MvvmCross, Property Injection is supported in the default IoC container.
+
+To enable this injection, you need to change your app `Setup` so that it overrides `CreateIocOptions()`
+
+There are currently two ways you inject into properties:
+
+- inject only into marked interface properties - `MvxInjectInterfaceProperties`
+- inject into all interface properties - `AllInterfaceProperties`
+
+In both cases, MvvmCross will perform the property injection as soon as construction is completed.
+
+One further option is that the MvvmCross `IMvxPropertyInjector` can be used independently - you can choose to use this on your options if you want to.
+
+#### `MvxInjectInterfaceProperties`
+
+If you override options as:
+
+      protected override IMvxIoCOptions CreateIocOptions()
+      {
+          return new MvxIocOptions() 
+          {
+                    PropertyInjectorOptions = new MvxPropertyInjectorOptions.MvxInject
+          }; 
+      }
+
+then this will enable injection into `public` writeable properties which are declared as interfaces and which have an `MvxInject` attribute - e.g. `Foo` below:
+
+       public class MyViewModel : MvxViewModel
+       {
+           [MvxInject]
+           public IFooService Foo { get; set; }
+       }
+
+#### `AllInterfaceProperties`
+
+If you override options as:
+
+      protected override IMvxIoCOptions CreateIocOptions()
+      {
+          return new MvxIocOptions() 
+          {
+                    PropertyInjectorOptions = MvxPropertyInjectorOptions.All
+          }; 
+      }
+
+then this will enable injection into `public` writeable properties which are declared as interfaces - e.g. `Bar` below:
+
+       public class MyViewModel : MvxViewModel
+       {
+           public IBarService Bar { get; set; }
+       }
+
+#### Using `IMvxPropertyInjector` directly
+
+You can inject into your own objects independently of the MvvmCross IoC Container.
+
+To do this, you can use:
+
+     var injector = new MvxPropertyInjector()
+
+or 
+
+     var injector = Mvx.Resolve<IMvxPropertyInjector>();
+
+and then:
+
+     var foo = new Foo();
+     injector.Inject(foo, MvxPropertyInjectorOptions.MvxInject);
+
+or:
+
+     var bar = new Bar();
+     injector.Inject(bar, MvxPropertyInjectorOptions.All);
+
+### What happens if... A needs a B which needs an A which ... ?
+
+Circular references are a tricky problem in object construction - regardless of whether or not you use dependency injection. 
+
+For example:
+
+        public interface IA { }
+        public interface IB { }
+        public class A : IA
+        { public A(IB b) { } }
+        public class B : IB
+        { public B(IA a) { } }
+
+At runtime, by default MvvmCross's Ioc will throw an `MvxIoCResolveException` from `Resolve` or return `false from `TryResolve` if it detects recursion has occurred.
+
+Generally in this situation you need to refactor your code to remove the circular dependency - for example see one suggestion in [http://stackoverflow.com/questions/1453128/is-there-a-good-proper-way-of-solving-the-dependency-injection-loop-problem-in-t/1453242#1453242](Stack Overflow) - other stackoverflow Q&As may also help.
+
+However, if you feel the MvvmCross detection is wrong - if your app has some behaviour which means it can survive the recursive dependency - then you can turn this detection off if you want to using the options - e.g:
+
+            var options = new MvxIocOptions()
+            {
+                TryToDetectDynamicCircularReferences = false
+                TryToDetectSingletonCircularReferences = false
+            };
+            var instance = MvxSimpleIoCContainer.Initialize(options);
+
+**Note:** in the event of recursion causing a stack overflow, some mobile runtimes will **not** throw a `StackOverlowException` - but will instead simply exit without warning - this situation can be hard to debug.
 
 ### What if... I want advanced IoC features like child containers
 

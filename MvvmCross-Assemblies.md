@@ -36,6 +36,12 @@ Each layer generally consists of a PCL and a platform specific part.
   - a navigation service (implemented using shared `ShowViewModel` and `ChangePresentation` calls which are implemented on each platform using `Presenter`s 
   - `setup` and `glue` code for wiring an app together
      
+Android - has a number of special assemblies
+
+- Maps contains v1 Map support - this is unlikely to be needed in new apps now
+- Fragging contains Fragment support which uses the Xamarin.Android.Support v4 component (for Android v2 compatibility)
+- FullFragging contains Fragment support which uses the full Android fragments - for Android HoneyComb and later.
+
 ----
      
 - CrossUI - these libraries are standalone (they don't depend on CrossCore) and are only availale for Android and iOS. They are largely contain just forks of the existing MonoTouch.Dialog and MonoDroid.Dialog code. The aim of these forks was to deliver inline-updating capabilities within Dialog `Element`s.

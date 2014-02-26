@@ -430,7 +430,7 @@ Beyond this, a larger list of Setup customisation options is discussed in https:
             }
         }
     }
-
+    
 ####Setup - WindowsStore
 
     using Cirrious.MvvmCross.ViewModels;

@@ -262,11 +262,11 @@ To adapt this for MvvmCross, we simply:
 
 On Wpf, a new project will contain a native `App.xaml.cs`.  After adding the MvvmCross libraries via Nuget a new file is added called 'App.Xam.Mvx.cs'.  This file contains -
 
-  using System;
-  using System.Windows;
-  using Cirrious.CrossCore;
-  using Cirrious.MvvmCross.ViewModels;
-  using Cirrious.MvvmCross.Wpf.Views;
+   using System;
+   using System.Windows;
+   using Cirrious.CrossCore;
+   using Cirrious.MvvmCross.ViewModels;
+  `using Cirrious.MvvmCross.Wpf.Views;`
 
   namespace MyName.Wpf
   {

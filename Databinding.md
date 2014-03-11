@@ -392,7 +392,7 @@ Bind the `Text` property to `Order.Amount` on the ViewModel, but apply the `Trim
 
 ---
 
-    Value Count, BindingMode=TwoWay
+    Value Count, Mode=TwoWay
   
 Bind the `Value` property to `Count` on the ViewModel, and ensure this binding is both from View to ViewModel and from ViewModel to View.
  

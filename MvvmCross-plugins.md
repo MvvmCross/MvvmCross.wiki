@@ -27,6 +27,14 @@
     - [ThreadUtils](#threadutils)
     - [Visibility](#visibility)
     - [WebBrowser](#webbrowser)
+* [Other Plugins](#other-plugins)
+    - [OrangeBit](#orangebit)
+    - [James Montemagno](#james-montemagno)
+    - [Cheesebaron](#cheesebaron)
+    - [Geoffrey Huntley](#geoffrey-huntley)
+    - [GoodVibrations](#goodvibrations)
+    - [BallControl](#ballcontrol)
+    - [Controls Navigation](#controls-navigation)
 
 MvvmCross provides a plugin system to allow developers to provide IoC-injectable functionality at run-time.
 

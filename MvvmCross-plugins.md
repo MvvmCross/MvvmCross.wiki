@@ -1,3 +1,33 @@
+* [General Introductions](#general-introductions)
+* [FAQ: Why use lots of small plugins?](#faq-why-use-lots-of-small-plugins)
+* [How plugins are loaded](#how-plugins-are-loaded)
+* [Writing a plugin](#writing-a-plugin)
+    - [Writing a pure-PCL plugin](#Writing-a-pure-pcl-plugin)
+    - [Writing a PCL+native plugin](#writing-a-pclnative-plugin)
+    - [Writing a configurable plugin](#writing-a-configurable-plugin)
+* [Distributing a plugin](#distributing-a-plugin)
+* [Existing MvvmCross plugins](#existing-mvvmCross-plugins)
+    - [Accelerometer](#accelerometer)
+    - [Bookmarks](#bookmarks)
+    - [Color](#Color)
+    - [Email](#email)
+    - [File](#file)
+    - [JsonLocalisation](#jsonlocalisation)
+    - [Location](#location)
+    - [Messenger](#messenger)
+    - [MethodBinding](#methodbinding)
+    - [Network](#network)
+    - [PhoneCall](#phonecall)
+    - [PictureChooser](#picturechooser)
+    - [Reflection](#reflection)
+    - [ResourceLoader](#resourceloader)
+    - [Share](#share)
+    - [SoundEffects](#soundeffects)
+    - [Sqlite](#sqlite)
+    - [ThreadUtils](#threadutils)
+    - [Visibility](#visibility)
+    - [WebBrowser](#webbrowser)
+
 MvvmCross provides a plugin system to allow developers to provide IoC-injectable functionality at run-time.
 
 This functionality can include both portable and platform-specific code, and can easily be substituted for mock implementations during tests.
@@ -32,7 +62,7 @@ As for the main complaint - about the referencing of so many assemblies - I do a
 
 Further, because MvvmCross itself is so heavily based on replaceable, extensible plugins, I hope that this will encourage others to author, modify and share additional components and extensions, and that these components will be shareable with other platforms beyond MvvmCross.
 
-### How plugins are loaded
+### How plugins are loaded <a name="loading"></a>
 
 Each plugin load is normally initiated from a bootstrap class. These bootstrap classes are added in your UI projects and generally look something like:
 

@@ -39,8 +39,8 @@ When an MvvmCross app starts on a native project, then:
  - the `Setup` will perform very basic tasks - e.g. initialisation of the IoC system (see https://github.com/slodge/MvvmCross/wiki/Service-Location-and-Inversion-of-Control)
  - then the `Setup` will call into the core project, construct an `App` and will call `Initialize` on it.
  - during the `Initialize` your App will typically: 
-  - register your app-specific services with the IoC system
-  - create and register a `Start` object
+    - register your app-specific services with the IoC system
+    - create and register a `Start` object
  - the `Setup` will then configure the UI side of the project - especially things like lookup tables for views
  - finally the `Setup` will start the MvvmCross binding engine (if needed)
 - with `Setup` complete, your native Application can then actually start.

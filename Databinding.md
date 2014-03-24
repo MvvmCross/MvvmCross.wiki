@@ -167,7 +167,7 @@ For example:
 
 - suppose you bind a label's `Text` to `Customer.FirstName` on the ViewModel
 - and that you specify a `FallbackValue='no customer'`
-- is `Customer` is `null` at any point, then 'no customer' will be displayed.
+- if `Customer` is `null` at any point, then 'no customer' will be displayed.
 
 ###A note about `DataContext`
 

@@ -167,7 +167,14 @@ For example:
 
 - suppose you bind a label's `Text` to `Customer.FirstName` on the ViewModel
 - and that you specify a `FallbackValue='no customer'`
-- if `Customer` is `null` at any point, then 'no customer' will be displayed.
+- if `Customer` is `null` at any point, then `Customer.FirstName` will be treated as `UnsetValue` - and so the fallback 'no customer' will be displayed.
+
+Notes:
+
+- in this example, if `Customer` is an object which has a `null` `FirstName` then this will **not** cause the Fallback to be used. The Fallback is there only for cases where the value is `Unset` - where the binding engine cannot find a value. A `null` value is still a value - so it doesn't trigger the Fallback.
+- one situation which can trigger an `UnsetValue` is if an `Exception` is thrown - e.g. during the evaluation of a ValueConverter. In this case, the binding engine will treat this `Exception` as an `UnsetValue` and so the `FallbackValue` will be used.
+
+
 
 ###A note about `DataContext`
 

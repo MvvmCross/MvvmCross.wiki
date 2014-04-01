@@ -8,7 +8,7 @@ DataBinding provides and maintains the automated two-way connection between View
 
 Within MvvmCross, databinding was initially built to mirror the structure provided by Microsoft in their Xaml based frameworks, but in more recent developments MvvmCross has extended databinding in new directions.
 
-This article focusses first on the core 'Windows' databinding approach, but then later extends to some of the newer ideas.
+This article focuses first on the core 'Windows' databinding approach, but then later extends to some of the newer ideas.
 
 ###Core Windows Databinding
 In this structure, for each binding:

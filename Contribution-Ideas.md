@@ -62,6 +62,9 @@ The bigger items:
 - Splat
   - Is there any way we can integrate Splat into our code? Is it just a case of shipping some samples that say how to do this? (This has been on my todo list for months...)
 
+- Cimbalino
+  - There is so much useful stuff in Cimbalino for WinPhone development - how could we integrate it better into PCL code? Could we mimic parts of it in iOS and Droid too?
+
 - More contribution help - making it easier to contribute
 
 - Todo - there's always more here :)

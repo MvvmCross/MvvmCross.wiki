@@ -6,6 +6,8 @@ If you want to get involved, below are a list of some things I know need working
 
 Beyond these, "bigger ticket" activities, there are also plenty of open issues on https://github.com/MvvmCross/MvvmCross/issues and I'm also hoping to produce a list of small "starter" tasks soon...
 
+With all items, please do think about how some of them might be achievable through separate repos, plugins and projects rather than committing into core - you may not believe this, but MvvmCross itself tries to keep itself "slim" - there's no 
+
 
 The bigger items:
 
@@ -56,6 +58,9 @@ The bigger items:
 
 - Hydrogene
   - I would love to see Hydrogene C# supported - the more C# the better. First step here would be getting a proof of concept ported - e.g. getting the ApiExamples apps up and running under iOS and Android on Hydrogene
+
+- Splat
+  - Is there any way we can integrate Splat into our code? Is it just a case of shipping some samples that say how to do this? (This has been on my todo list for months...)
 
 - More contribution help - making it easier to contribute
 

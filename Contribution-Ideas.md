@@ -35,6 +35,9 @@ The bigger items:
 
 - Automating some of our QA - possibly using Xamarin Test Cloud - would be an interesting set of tasks (although I'm a bit biased here - I've written code like this before!)
 
+- Adding more unit tests
+  - we really could do with quite a few more... sorry... but at least I try to add new ones now when we fix or add things
+
 - Push messaging samples
   - Would love to see some cross-platform samples on how to integrate push messages
 
@@ -65,6 +68,12 @@ The bigger items:
 - Cimbalino
   - There is so much useful stuff in Cimbalino for WinPhone development - how could we integrate it better into PCL code? Could we mimic parts of it in iOS and Droid too?
 
-- More contribution help - making it easier to contribute
+- Hamburgers
+  - We've seen great repos and blog posts from James and Frank about using SlidingPanels on MvvmCross - can we make a single repo about how to do this cross-platform? Can we show lots more presentation techniques there too?
+
+- CrossLight
+  - MvvmCross is brilliant - but it's also WRONG - you could do better. Why not start your own Mvvm libraries, tutorials or samples based on top of our CrossLight layer?
+
+- More contribution help - making it easier to contribute - this could be just as simple as adding a `contributions.md` file, adding `gitattributes`, etc or it could be a much larger exercise - I am slow to release the keys to MvvmCross but I'm open to ideas!
 
 - Todo - there's always more here :)

@@ -246,7 +246,7 @@ For example, if we wanted to provide a configuration for the Droid Acme.Vibrate 
     }
     
     public class Plugin
-        : IMvxPlugin
+        : IMvxConfigurablePlugin
     {
         private _shakeDurationInMs = 100L;
         

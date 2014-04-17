@@ -6,7 +6,7 @@ Abstract classes
    - base functionality only 
    - no `ItemsSource` - generally not used directly
  - [MvxTableViewSource.cs][2] 
-   - inherits from the basetable and addes `ItemsSource` for data-binding
+   - inherits from the basetable and adds `ItemsSource` for data-binding
    - inheriting classes need only to implement `protected abstract UITableViewCell GetOrCreateCellFor(UITableView tableView, NSIndexPath indexPath, object item);`
 
 Concrete classes

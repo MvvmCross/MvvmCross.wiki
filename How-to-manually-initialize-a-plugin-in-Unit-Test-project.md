@@ -1,7 +1,6 @@
 Something like below will work
 ```
-   IMvxPluginManager pluginManager = new MvxFilePluginManager(".wpf",
-string.Empty);
+   IMvxPluginManager pluginManager = new MvxFilePluginManager(".wpf", string.Empty);
    Ioc.RegisterSingleton( pluginManager );
 
    var sqlitePluginBootstrap = new SqlitePluginBootstrap();

@@ -47,5 +47,29 @@ For this I change the test assembly's output type to *Console* and Run the unit 
         }
     }
 ```
+Alternatively, arguably better approach would be to use the below code to set the Entry Assembly
+```
+        public static void SetEntryAssembly()
+        {
+            SetEntryAssembly(Assembly.GetExecutingAssembly());
+        }
 
+        /// <summary>
+        /// Allows setting the Entry Assembly when needed. 
+        /// Use AssemblyUtilities.SetEntryAssembly() as first line in XNA ad hoc tests
+        /// </summary>
+        /// <param name="assembly">Assembly to set as entry assembly</param>
+        public static void SetEntryAssembly(Assembly assembly)
+        {
+            AppDomainManager manager = new AppDomainManager();
+            FieldInfo entryAssemblyfield = manager.GetType().GetField("m_entryAssembly", BindingFlags.Instance | BindingFlags.NonPublic);
+            entryAssemblyfield.SetValue(manager, assembly);
+
+            AppDomain domain = AppDomain.CurrentDomain;
+            FieldInfo domainManagerField = domain.GetType().GetField("_domainManager", BindingFlags.Instance | BindingFlags.NonPublic);
+            domainManagerField.SetValue(domain, manager);
+        }
+```
+I found this clever trick from this [answer](http://stackoverflow.com/a/21888521/915147)
+ on Stackoverflow
 That should do the trick, :)

@@ -38,6 +38,8 @@ General articles:
 *   **[Plugins](/slodge/MvvmCross/wiki/MvvmCross-plugins)**
 *   **[Testing](/slodge/MvvmCross/wiki/Testing)**
 *   **[Dialog - very draft](/slodge/MvvmCross/wiki/CrossUI---MonoTouch.Dialog-and-MonoDroid.Dialog-with-MvvmCross)**
+*   **[How to make JSON Localization work in Unit Test project](/slodge/MvvmCross/MvvmCross/wiki/How-to-make-JSON-Localization-work-in-Unit-Test-project)**
+*   **[How to manually initialize a plugin in Unit Test project](/slodge/MvvmCross/wiki/How-to-manually-initialize-a-plugin-in-Unit-Test-project)**
 
 iOS Articles:
 

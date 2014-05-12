@@ -1,4 +1,4 @@
-I've been doing cross-platform development for a little while now using Visual Studio 2013 and Xamarin, along with MvvmCross, but getting things set up to do development across iOS, Android, Windows 8, Windows Phone and WPF is a non-trivial task. I couldn't find a comprehensive set of instructions for setting up a development environment that made developing, deploying and testing all of those platforms as simple as possible.
+I've been doing cross-platform development for a little while now using [Visual Studio 2013](http://msdn.com/visualstudio) and [Xamarin] (http://xamarin.com), along with MvvmCross, but getting things set up to do development across iOS, Android, Windows 8, Windows Phone and WPF is a non-trivial task. I couldn't find a comprehensive set of instructions for setting up a development environment that made developing, deploying and testing all of those platforms as simple as possible.
 
 Here's my attempt at such a set of instructions.
 
@@ -24,54 +24,53 @@ While the setup I'll be describing allows you to run emulators/simulators for al
 
 ### Xamarin
 
-On your Mac, whether you're hosting a Windows VM or not, you're going to need the latest build of XCode, as well as the Xamarin tools. For Visual Studio integration, including running a build server that your VS instance can use, you're going to need at least the Business edition. Note that if you're an MSDN subscriber, there's a discount available from Xamarin. If you do the default install of the Business Edition of both Xamarin.iOS and Xamarin.Android, you'll also get the Android developer tools on your Mac.
+On your Mac, whether you're hosting a Windows VM or not, you're going to need the latest build of XCode, as well as the [Xamarin tools] {http://xamarin.com). For Visual Studio integration, including running a build server that your VS instance can use, you're going to need at least the Business edition. Note that if you're an MSDN subscriber, there's a [discount available] (http://xamarin.com/msdn) from Xamarin. If you do the default install of the Business Edition of both Xamarin.iOS and Xamarin.Android, you'll also get the Android developer tools on your Mac.
 
 ### VMware Fusion
 
 For my work setup, I needed a virtual environment on the Mac so I could run Windows on the same box. I chose VMware Fusion. I needed to be running both Mac and Windows simultaneously, so dual-booting wasn't going to work. Importantly, Fusion allows me to run both the Windows Phone and the hardware accelerated Android emulators in the virtual machine.
 
-I grabbed Fusion from the VMware Site and installed it. I then kicked off the new machine wizard
+I grabbed Fusion from the [VMware Site] (http://www.vmware.com/au/products/fusion/) and installed it. I then kicked off the new machine wizard
 
-![Fusion Windows Install 1](https://www.dropbox.com/s/8lmlbdx5ybmkbmm/Fusion%20Windows%20Install%201.png)
+![Fusion Windows Install 1](http://s23.postimg.org/wxmor8asb/Fusion_Windows_Install_1.png)
 
 I had previously got the Windows 8.1 ISO image from MSDN so I pointed at that
-
-Fusion Windows Install 2
+![Fusion Windows Install 2] (http://s23.postimg.org/fj2giydnf/Fusion_Windows_Install_2.png)
 
 Filled in some details including the Product Key from MSDN
 
-Fusion Windows Install 3
+![Fusion Windows Install 3] (http://s23.postimg.org/55683giaj/Fusion_Windows_Install_3.png)
 
 On the next screen, I chose More Isolated. The first time I went through this process, I chose the "More Seamless" option and had no end of trouble with permissions in shared locations, so this time I went with "More Isolated".
 
-Fusion Windows Install 4
+![Fusion Windows Install 4] (http://s23.postimg.org/yujevt1gb/Fusion_Windows_Install_4.png)
 
 On the next screen you need to choose the Customize Settings button, because by default Fusion isn't giving you nearly enough grunt.
 
-Fusion Windows Install 5
+![Fusion Windows Install 5] (http://s23.postimg.org/57q3qaly3/Fusion_Windows_Install_5.png)
 
 Give it a name and then update the following:
 
 General
 * Turn on Start Automatically
 
-Fusion Windows Install 6
+![Fusion Windows Install 6] (http://s23.postimg.org/kpdltzsez/Fusion_Windows_Install_6.png)
 
 Processors and Memory
 * Select 4 Processor Cores
 * Allocate 10000MB Memory
 * Under Advanced options, Enable hypervisor applications in this virtual machine
 
-Fusion Windows Install 7
+![Fusion Windows Install 7] (http://s23.postimg.org/ji49firob/Fusion_Windows_Install_7.png)
 
 Hard Disk
 * Allocate 200GB
 
-Fusion Windows Install 8
+![Fusion Windows Install 8] (http://s23.postimg.org/foat6dacb/Fusion_Windows_Install_8.png)
 
 Close the settings dialog and hit the play button in the middle of the Fusion screen
 
-Fusion Windows Install 9
+![Fusion Windows Install 9] (http://s23.postimg.org/e1lll4yaj/Fusion_Windows_Install_9.png)
 
 Fusion chugs through the install process for a while (this might be a good time to make sure OSX is up to date and to check on the Xcode install)
 
@@ -85,9 +84,9 @@ The last thing I like to do is link my Microsoft Account to the login so I can u
 
 Finally, take a snapshot. This means you've got a known state to build your dev machine on.
 
-Fusion Windows Install 10
+![Fusion Windows Install 10] (http://s23.postimg.org/5tjo056e3/Fusion_Windows_Install_10.png)
 
-Fusion Windows Install 11
+![Fusion Windows Install 11] (http://s23.postimg.org/6514cwmu3/Fusion_Windows_Install_11.png)
 
 ## Windows
 
@@ -131,7 +130,7 @@ You really want to run a hardware accelerated Android emulator too. The default 
 
 If you're struggling to find the Android SDK manager on your VM, have a look in the Apps section of the Windows 8 Start screen (swipe up or click the arrow at the bottom of the Start Screen.
 
-Finding the Android SDK Manager 12
+![Finding the Android SDK Manager] (http://s23.postimg.org/rv5cwg1i3/Finding_the_Android_SDK_Manager_12.png)
 
 Note that after you've "installed" HAXM from the SDK manager, you've actually only downloaded it, you still need to run the installer. Read the doc Smile. There are some great Tips and Tricks at the bottom of the installation instructions document about tuning and troubleshooting. For example, enabling GPU acceleration for your emulator images.
 
@@ -141,7 +140,7 @@ Once you've downloaded and installed HAXM, you need to define one or more emulat
 
 To build iOS apps, Visual Studio has to pass off the build to XCode. The Xamarin guys have built a neat little bridge that makes that process very developer friendly. On your Mac, launch the Xamarin.iOS Build Host (I set this to auto-launch when I start OSX). The first time you launch it, you'll be presented with a Pair button:
 
-Xamarin.iOS Build Host 13
+![Xamarin.iOS Build Host] (http://s23.postimg.org/gcjnpb923/Xamarin_i_OS_Build_Host_13.png)
 
 Click Pair and you'll get a 6 character alpha-numeric code and the option to copy it to your clipboard. Go ahead and copy it.
 
@@ -210,5 +209,7 @@ Read the article for the details.
 Getting the resolution right on the Mac/VM combination is a bit tricky sometimes. I've used a mini DisplayPort to VGA adaptor, but having a 
 
 ## Presenting Online
+[Coming Soon]
 
 ## Recording Web/Screencasts
+[Coming Soon]

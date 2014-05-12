@@ -122,19 +122,19 @@ One of things I really needed to be able to do on the Windows VM was run emulato
 
 The Windows Phone emulator though, must be run on Windows and it requires access to the CPU's Hypervisor. If you try to start the emulator (from Visual Studio or from the rather excellent new Windows Phone Developer Power Tools (8.1)), a skin will appear, and then you'll get a message telling you that it can't connect to the virtual machine and that some component of Hyper-V may not be running.
 
-Fortunately, you can fix this. A chap named Pascal Arnould from Endjin has posted instructions on how to do so. His instructions show screenshots from Fusion 5, but under 6 it's pretty much the same. Follow those instructions and you're in business for the Windows Phone emulator.
+Fortunately, you can fix this. A chap named Pascal Arnould from Endjin has posted [instructions on how to do so] (http://blogs.endjin.com/2013/06/running-the-windows-phone-emulator-in-vmware-fusion/). His instructions show screenshots from Fusion 5, but under 6 it's pretty much the same. Follow those instructions and you're in business for the Windows Phone emulator.
 
 ### Android Emulators
 
-You really want to run a hardware accelerated Android emulator too. The default emulators are software only and they are really slow. So slow that it's detrimental to the develop/build/deploy/test cycle. Fortunately (once again) Intel have released the Intel® Hardware Accelerated Execution Manager (HAXM). They've got a comprehensive document explaining what HAXM is, and the most recent instructions I found for installing HAXM is here.
+You really want to run a hardware accelerated Android emulator too. The default emulators are software only and they are really slow. So slow that it's detrimental to the develop/build/deploy/test cycle. Fortunately (once again) Intel have released the [Intel® Hardware Accelerated Execution Manager] (http://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager) (HAXM). They've got a [comprehensive document explaining what HAXM is] (https://software.intel.com/en-us/android/articles/speeding-up-the-android-emulator-on-intel-architecture), and the most recent instructions I found for installing HAXM is [here] (https://software.intel.com/en-us/android/articles/installation-instructions-for-intel-hardware-accelerated-execution-manager-windows).
 
 If you're struggling to find the Android SDK manager on your VM, have a look in the Apps section of the Windows 8 Start screen (swipe up or click the arrow at the bottom of the Start Screen.
 
 ![Finding the Android SDK Manager] (http://s23.postimg.org/rv5cwg1i3/Finding_the_Android_SDK_Manager_12.png)
 
-Note that after you've "installed" HAXM from the SDK manager, you've actually only downloaded it, you still need to run the installer. Read the doc Smile. There are some great Tips and Tricks at the bottom of the installation instructions document about tuning and troubleshooting. For example, enabling GPU acceleration for your emulator images.
+Note that after you've "installed" HAXM from the SDK manager, you've actually only downloaded it, you still need to run the installer. Read the doc :). There are some great Tips and Tricks at the bottom of the installation instructions document about tuning and troubleshooting. For example, enabling GPU acceleration for your emulator images.
 
-Once you've downloaded and installed HAXM, you need to define one or more emulator images to run. The instructions for doing this are here. I recommend creating a phone-sized image and a tablet-sized image.
+Once you've downloaded and installed HAXM, you need to define one or more emulator images to run. The instructions for doing this are [here] (https://software.intel.com/en-us/android/articles/speeding-up-the-android-emulator-on-intel-architecture#_Toc358213274). I recommend creating a phone-sized image and a tablet-sized image.
 
 # Pairing Visual Studio with the Xamarin.iOS Build Host
 
@@ -164,40 +164,40 @@ To unlock your phone, you'll need a developer account (sign up at http://dev.win
 
 Run the Windows Phone Developer Registration tool that comes with the Visual Studio install (you should be able to find it in your Apps screen, the same way you found the Android SDK above). You'll get a dialog like this:
 
-No phone attached
+![No phone attached] (http://s16.postimg.org/je05p12hh/Developer_Registration_1.png)
 
 Depending on whether you've got a phone plugged in, whether it's powered on and whether it's unlocked, the status message will be different from above.
 
 Once you have a phone plugged in, powered on and unlocked, a different button will appear:
 
-Ready to register
+![Ready to register] (http://s16.postimg.org/oqp035qdx/Developer_Registration_2.png)
 
 Click Register and you'll be prompted to sign in using the Microsoft Account associated with your developer account.
 
 Successfully doing so will unlock your phone and the status text and the button will change again:
 
-Success
+![Success] (http://s16.postimg.org/bjzk3muol/Developer_Registration_3.png)
 
 Your phone is now in a condition that will let Visual Studio use it as a deployment and debugging target. By default, you can register up to three developer unlocked phones. If you need more than this, raise a support ticket on the http://dev.windowsphone.com site asking them to lift the number.
 
-There's more information about registering your phone for development (including troubleshooting and unregistering phones) on the Windows Phone Dev Center.
+There's more information about registering your phone for development (including troubleshooting and unregistering phones) on the [Windows Phone Dev Center] (http://msdn.microsoft.com/en-us/library/windowsphone/develop/dn614128.aspx).
 
 ## Windows 8
 
 In general, I run Windows Store apps on the local machine (in this case, in the Windows VM itself). However, it is possible to connect to another device (for example, one with Touch, or one running Windows RT). There are great instructions on MSDN on how to do that:
-* over a local network, and
-* just with an Ethernet cable (no other network infrastructure
+* [over a local network] (http://msdn.microsoft.com/en-us/library/windows/apps/xaml/hh441469.aspx), and
+* [just with an Ethernet cable] (http://blogs.msdn.com/b/visualstudioalm/archive/2012/12/07/debugging-on-your-windows-rt-device-without-a-network-connection.aspx) (no other network infrastructure)
 
 ## Android
 
-There are a number of steps to making a physical android device available for debugging. The best guide I've found for making this work is from Xamarin – Set Up Device for Development.
+There are a number of steps to making a physical android device available for debugging. The best guide I've found for making this work is from Xamarin – [Set Up Device for Development] (http://docs.xamarin.com/guides/android/getting_started/installation/set_up_device_for_development/).
 
 In a summary, the steps are:
 1. Enable Debugging on the Device - By default, it will not be possible to debug applications on a Android device. 
-2. Install USB Drivers - Windows computers may require the installation of USB drivers. I had to download the Samsung Android USB Driver for my Galaxy Express, and the Lenovo 
+2. Install USB Drivers - Windows computers may require the installation of USB drivers. I had to download the [Samsung Android USB Driver] (http://developer.samsung.com/android/tools-sdks/Samsung-Andorid-USB-Driver-for-Windows) for my Galaxy Express. I still haven't found how to do this for my Lenovo. 
 3. Connect the Device to the Computer - The final step involves connecting the device to the computer by either USB or WiFi. 
 
-Read the article for the details.
+[Read the article] (http://docs.xamarin.com/guides/android/getting_started/installation/set_up_device_for_development/)  for the details.
 
 ## iOS
 [Coming Soon]
@@ -206,7 +206,7 @@ Read the article for the details.
 
 ## Presenting In Person
 
-Getting the resolution right on the Mac/VM combination is a bit tricky sometimes. I've used a mini DisplayPort to VGA adaptor, but having a 
+[Coming Soon]
 
 ## Presenting Online
 [Coming Soon]

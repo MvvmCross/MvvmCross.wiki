@@ -8,9 +8,9 @@ Here's my attempt at such a set of instructions.
 
 To do Windows (8/Phone/Desktop) development, you need a machine running windows. To do iOS development (or at least to build) you need a machine running OSX. To do Android development, pretty much any O/S will do, so you may as well choose one of the first two. 
 
-There are a couple of options here.
+There are a couple of options here:
 1. Have separate physical machines for OSX and Windows
-2. Run Windows in a VM on a Mac
+1. Run Windows in a VM on a Mac
 
 I actually do both. My home setup is a Lenovo X220 (i7, 512GB SSD, 8GB RAM) hooked up to a couple of Dell 27" monitors and a 4GB Mac Mini to act as my iOS build server. My mobile work setup is a 15" MacBook Pro with 16GB RAM, a 512 GB SSD running Windows 8.1 Update 1 in a VMware Fusion virtual machine. This is the setup I'll be describing below, but the other one is not too dissimilar.
 

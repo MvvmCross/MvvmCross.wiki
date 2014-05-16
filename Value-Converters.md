@@ -5,7 +5,7 @@ A Value Converter is any class which implements the `IMvxValueConverter` interfa
 The `IMvxValueConverter` interface provides:
 
 - a `Convert` method - for changing ViewModel values into View values
-- a `ConvertBack` method - for chaning View values into ViewModel values
+- a `ConvertBack` method - for changing View values into ViewModel values
 
 
         public interface IMvxValueConverter

@@ -311,9 +311,9 @@ Altogether this looks like:
 			{
 				base.ViewDidLoad ();
 				
-				this.Bind (this.TipLabel, (TipViewModel vm) => vm.Tip ); 
-				this.Bind (this.SubTotalTextField, (TipViewModel vm) => vm.SubTotal );
-				this.Bind (this.GenerositySlider, (TipViewModel vm) => vm.Generosity );
+				this.CreateBinding (this.TipLabel).To( (TipViewModel vm) => vm.Tip ).Apply();
+				this.CreateBinding (this.SubTotalTextField).To( (TipViewModel vm) => vm.SubTotal ).Apply();
+				this.CreateBinding (this.GenerositySlider).To( (TipViewModel vm) => vm.Generosity).Apply(); 
 			}
 		}
 	}
@@ -326,7 +326,7 @@ This is because the XIB format used in iOS is a lot less human manipulable and e
 
 Within this section of the tutorial all of our iOS bindings look like:
 
-		this.Bind (this.TipLabel, (TipViewModel vm) => vm.Tip ); 
+		this.CreateBinding (this.TipLabel).To( (TipViewModel vm) => vm.Tip ).Apply();
 
 what this line means is:
 

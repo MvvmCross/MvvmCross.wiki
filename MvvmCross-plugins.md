@@ -37,6 +37,7 @@
     - [GoodVibrations](#goodvibrations)
     - [BallControl](#ballcontrol)
     - [Controls Navigation](#controls-navigation)
+    - [Secure Storage](#secure-storage)
 
 MvvmCross provides a plugin system to allow developers to provide IoC-injectable functionality at run-time.
 
@@ -1281,3 +1282,9 @@ Unfortunately, the source code for BallControl has gotten a little 'uncared for'
 Allows placing multiple ViewModels in the same View as Controls, creating composite views. That allows you to have the same viewmodels for a mobile and tablet or desktop App.
 
 https://github.com/ChristianRuiz/MvvmCross-ControlsNavigation
+
+### Secure Storage
+
+MvvmCross plugin to store secure information using the mechanisms provided by each platform (Keychain, Private Preferences, Password Vault, etc.)
+
+https://github.com/ChristianRuiz/MvvmCross-SecureStorage

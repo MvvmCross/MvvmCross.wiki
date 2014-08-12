@@ -810,8 +810,6 @@ In particular two `AttachedProperties` is supplied in the BindingEx package:
 
 To add these properties to your Windows Phone, Store or WPF MvvmCross app:
 
-`<TextBlock mvx:Bi.nd="Text Customer.FirstName; Visible=ShowFirstName" />`
-
 - include the BindingEx package
 - include an additional step in Setup which initialises the WindowsBinding framework
 
@@ -840,8 +838,7 @@ To add these properties to your Windows Phone, Store or WPF MvvmCross app:
 
 - in your Xaml files you can now include bindings within tags such as:
 
-       `<TextBloc           mvx:Bibi.nd="Text Customer.FirstName; Visible=ShowFirstName" />`
-
+       `<TextBlock mvx:Bi.nd="Text Customer.FirstName; Visible=ShowFirstName" />`
 
 - for design-time support, you may also need to pull in additional value converters into the Xaml namespace. For more on this, see http://slodge.blogspot.co.uk/2013/07/n35-multibinding-with-tibet-n1-videos.html
 

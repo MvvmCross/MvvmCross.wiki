@@ -135,7 +135,7 @@ To see an example of this, let's set up a simple Android application.
 	          	{
 	                get
 	                {
-	                    return new MvxRelayCommand(() => ShowViewModel<SecondViewModel>();
+	                    return new MvxCommand(() => ShowViewModel<SecondViewModel>();
 	                }
 	        	}
 	        }		
@@ -286,7 +286,7 @@ If you are using the 'default' presenters on each platform, then you can close t
        	{
                 get
                 {
-	                    return new MvxRelayCommand(() => Close(this);
+	                    return new MvxCommand(() => Close(this);
                 }
        	}
 
@@ -316,7 +316,7 @@ You can then send this from a ViewModel as, for example:
        	{
                 get
                 {
-	                    return new MvxRelayCommand(() => ChangePresentation(new ClearHistoryPresentationHint());
+	                    return new MvxCommand(() => ChangePresentation(new ClearHistoryPresentationHint());
                 }
        	}
 

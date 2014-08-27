@@ -38,36 +38,13 @@ No-one really needs an `MyViewController` :)
 
 Also, delete `MyViewController.xib` (if there is one)
 
-## Add references
+## Install MvvmCross
 
-### Add references to CoreCross, Binding and MvvmCross - PCL versions
+In the Package Manager Console, enter...
 
-Add references to the new project for the portable libraries:
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
 
-* **Cirrious.CrossCore.dll** 
-   - core interfaces and concepts including Trace, IoC and Plugin management
-* **Cirrious.MvvmCross.Binding.dll** 
-   - DataBinding classes - which you'll mainly use from C# code
-* **Cirrious.MvvmCross.dll** 
-   - Mvvm classes - including base classes for your views and viewmodels
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Portable/*
-
-### Add references to CoreCross, Binding and MvvmCross - iOS specific versions
-
-Add references to the new project for the Xamarin.iOS specific libraries:
-
-* **Cirrious.CrossCore.Touch.dll** 
-* **Cirrious.MvvmCross.Binding.Touch.dll** 
-* **Cirrious.MvvmCross.Touch.dll** 
-
-Each of these extends the functionality of its PCL counterpart with iOS specific additions.
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Touch/*
-
-Also, within that same folder you need to add:
-
-### Add a reference to TipCalc.Core.csproj
+## Add a reference to TipCalc.Core.csproj
 
 Add a reference to your `TipCalc.Core` project - the project we created in the last step which included:
 

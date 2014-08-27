@@ -7,7 +7,7 @@ I hope this was simple and easy to follow...
 Just to recap what we did:
 
 * For the core PCL library, we:
- * created a Profile 259 library
+ * created a Profile 104 library
  * added some `MvvmCross` PCL libraries
  * added our services - the `Calculator`
  * added our `TipViewModel` which exposed properties

@@ -41,35 +41,13 @@ Within this, you'll find the normal WP application constructs:
 
 No-one really needs a `MainPage` :)
 
-## Add references
+## Install MvvmCross
 
-### Add references to CoreCross and MvvmCross - PCL versions
+In the Package Manager Console, enter...
 
-Add references to the new project for the portable libraries:
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
 
-* **Cirrious.CrossCore.dll** 
-   - core interfaces and concepts including Trace, IoC and Plugin management
-* **Cirrious.MvvmCross.dll** 
-   - Mvvm classes - including base classes for your views and viewmodels
-* **Cirrious.MvvmCross.Plugins.Json.dll**
-   - Adds a PCL Newtonsoft.JSON.Net implementation - our WindowsPhone UI application will use this to navigate between Pages
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Portable/*
-
-### Add references to CoreCross and MvvmCross - WindowsPhone specific versions
-
-Add references to the new project for the WindowsPhone specific libraries:
-
-* **Cirrious.CrossCore.WindowsPhone.dll** 
-* **Cirrious.MvvmCross.WindowsPhone.dll** 
-
-Each of these extends the functionality of its PCL counterpart with WP specific additions.
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/WindowsPhone/*
-
-Also, within that same folder you need to add:
-
-### Add a reference to TipCalc.Core.csproj
+## Add a reference to TipCalc.Core.csproj
 
 Add a reference to your `TipCalc.Core` project - the project we created in the last step which included:
 

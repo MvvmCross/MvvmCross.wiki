@@ -307,4 +307,4 @@ This is a View concern - it is a UI problem. So we can fix it just in the Window
 
 There's more we could do to make this User Interface nicer and to make the app richer... but for this first application, we will leave it here for now.
 
-Let's move on to one final piece of Windows!
+Let's look at another way of developing Windows Phone and Windows Store apps...

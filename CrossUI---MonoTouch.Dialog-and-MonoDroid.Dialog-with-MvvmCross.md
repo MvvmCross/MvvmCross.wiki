@@ -63,7 +63,7 @@ The basic setup is to:
 Once you have added the dialog Assemblies to your project, then you also need to modify the base class of your App's `Setup`:
 
    - `MvxTouchSetup` -> `MvxTouchDialogSetup`
-   - `MvxDroidSetup` -> `MvxDroidDialogSetup`
+   - `MvxAndroidSetup` -> `MvxAndroidDialogSetup`
    
 With these setup steps done, you can then use Dialog based UIViewControllers or Activities like:
 

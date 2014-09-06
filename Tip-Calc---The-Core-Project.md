@@ -15,34 +15,32 @@ Using Visual Studio, create your new PCL using the File|New Project wizard.
 
 Call it something like TipCalc.Core.csproj
 
-When asked to choose platforms, select all of WindowsPhone, WindowsStore (.Net4.5), Xamarin.Android and Xamarin.iOS - this will ensure that the PCL is in **Profile104**. This profile defines a small subset of .Net that contains parts of the assemblies for:
+When asked to choose platforms, select .NET Framework 4.5, Windows 8, Windows Phone Silverlight 8, Windows Phone 8.1, Xamarin.Android and Xamarin.iOS - this will ensure that the PCL is in **Profile259**.  If Visual Studio stops you selecting these targets with the error 'The selection does not match any portable APIs' then use the workaround described here: http://danrigby.com/2014/04/10/windowsphone81-pcl-xamarin-fix/ 
+
+Profile259 defines a small subset of .Net that contains parts of the assemblies for:
 
 * mscorlib
 * System.Core
 * System.Net
 * System.Runtime.Serialization
-* System.ServiceModel
 * System.Windows
 * System.Xml
 * System.Xml.Linq
 * System.Xml.Serialization
 
-Importantly for us this Profile104 includes everything we need to build our Mvvm applications.
+Importantly for us this Profile259 includes everything we need to build our Mvvm applications.
 
 ## Delete Class1.cs
 
 No-one really needs a `Class1` :)
 
-## Add references to the CrossCore and MvvmCross assemblies
+## Install MvvmCross
 
-Use 'Add references' to add links to the 2 Portable Class Libraries.
+In the Package Manager Console, enter...
 
-* **Cirrious.CrossCore.dll** 
-   - core interfaces and concepts including Trace, IoC and Plugin management
-* **Cirrious.MvvmCross.dll** 
-   - Mvvm classes - including base classes for your MvxApplication and your MvxViewModels
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
 
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Portable/*
+We use the `-Pre` flag as this provides us with the beta packages supporting Profile259 and Universal Windows Apps.
 
 ## Add the Tip Calculation service
 
@@ -50,20 +48,26 @@ Create a folder called 'Services'
 
 Within this folder create a new Interface which will be used for calculating tips:
 
-    public interface ICalculation
-    {
-        double TipAmount(double subTotal, int generosity);
-    }
+    namespace TipCalc.Core.Services
+	{
+		public interface ICalculation
+		{
+			double TipAmount(double subTotal, int generosity);
+		}
+	}
 
 Within this folder create an implementation of this interface:
 
-    public class Calculation : ICalculation
-    {
-        public double TipAmount(double subTotal, int generosity)
-        {
-            return subTotal * ((double)generosity)/100.0;
-        }
-    }
+    namespace TipCalc.Core.Services
+	{
+		public class Calculation : ICalculation
+		{
+			public double TipAmount(double subTotal, int generosity)
+			{
+				return subTotal * ((double)generosity)/100.0;
+			}
+		}
+	}
 
 This provides us with some simple business logic for our app
 
@@ -86,8 +90,9 @@ Within MvvmCross, all ViewModels should inherit from `MvxViewModel`.
 So now create a ViewModels folder in our project, and in this folder add a new `TipViewModel` class like:
 
     using Cirrious.MvvmCross.ViewModels;
+	using TipCalc.Core.Services;
 
-    namespace TipCalc.Core
+    namespace TipCalc.Core.ViewModels
     {
         public class TipViewModel : MvxViewModel
         {
@@ -136,7 +141,7 @@ So now create a ViewModels folder in our project, and in this folder add a new `
         }
     }
 
-For many of you, this `TipViewModel` will already make sense to you. If it does then **skip ahead** to 'Create the Application'. If not, then here are some simple explanations:
+For many of you, this `TipViewModel` will already make sense to you. If it does then **skip ahead** to 'Add the App(lication)'. If not, then here are some simple explanations:
 
 * the `TipViewModel` is constructed with an `ICalculation` service
 
@@ -155,6 +160,7 @@ For many of you, this `TipViewModel` will already make sense to you. If it does 
             SubTotal = 100.0;
             Generosity = 10;
             Recalculate();
+			base.Start();
         }
 
 * the view data held within the `TipViewModel` is exposed through properties. 
@@ -227,6 +233,8 @@ So here's what App.cs looks like:
 
     using Cirrious.CrossCore.IoC;
     using Cirrious.MvvmCross.ViewModels;
+	using TipCalc.Core.Services;
+	using TipCalc.Core.Viewmodels;
 
     namespace TipCalc.Core
     {
@@ -267,9 +275,9 @@ If you would like to know more, please see look up some of the excellent tutoria
 
 Just to recap the steps we've followed:
 
-1. We created a new PCL project using Profile104
+1. We created a new PCL project using Profile259
 
-2. We added references to two PCL libraries - CrossCore and MvvmCross
+2. We added the MvvmCross libraries
 
 3. We added a `ICalculation` interface and implementation pair
 

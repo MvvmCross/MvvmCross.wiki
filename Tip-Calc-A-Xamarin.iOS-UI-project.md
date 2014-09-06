@@ -22,52 +22,21 @@ Also, to work with iPhone, for now we will switch to working on the Mac with Xam
 
 ## Create a new iOS UI Project
 
-Add a new project to your solution - a 'Xamarin.iOS' iPhone application with name `TipCalc.UI.Touch`
+Add a new project to your solution - a 'Empty Project' iPhone application with name `TipCalc.UI.Touch`
 
 Within this, you'll find the normal iOS application constructs:
 
 * the Resources folder
-* the info.plist 'configuration' information
 * the AppDelegate.cs class
+* the Entitlements.plist 'configuration' information
+* the Info.plist 'configuration' information
 * the Main.cs class
-* the MyViewController.cs class
 
-## Delete MyViewController.cs
+## Install MvvmCross
 
-No-one really needs an `MyViewController` :)
+Click the `Add Packages...` item in the `Project` menu.  Tick `Show pre-release packages`.  Install `MvvmCross.HotTuna.MvvmcrossLibraries`.
 
-Also, delete `MyViewController.xib` (if there is one)
-
-## Add references
-
-### Add references to CoreCross, Binding and MvvmCross - PCL versions
-
-Add references to the new project for the portable libraries:
-
-* **Cirrious.CrossCore.dll** 
-   - core interfaces and concepts including Trace, IoC and Plugin management
-* **Cirrious.MvvmCross.Binding.dll** 
-   - DataBinding classes - which you'll mainly use from C# code
-* **Cirrious.MvvmCross.dll** 
-   - Mvvm classes - including base classes for your views and viewmodels
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Portable/*
-
-### Add references to CoreCross, Binding and MvvmCross - iOS specific versions
-
-Add references to the new project for the Xamarin.iOS specific libraries:
-
-* **Cirrious.CrossCore.Touch.dll** 
-* **Cirrious.MvvmCross.Binding.Touch.dll** 
-* **Cirrious.MvvmCross.Touch.dll** 
-
-Each of these extends the functionality of its PCL counterpart with iOS specific additions.
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Touch/*
-
-Also, within that same folder you need to add:
-
-### Add a reference to TipCalc.Core.csproj
+## Add a reference to TipCalc.Core.csproj
 
 Add a reference to your `TipCalc.Core` project - the project we created in the last step which included:
 
@@ -141,43 +110,38 @@ To use this `AppDelegate` within MvvmCross, we need to:
 
 Together, this looks like:
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using MonoTouch.Foundation;
-    using MonoTouch.UIKit;
-    using Cirrious.MvvmCross.Touch.Platform;
-    using Cirrious.MvvmCross.Touch.Views.Presenters;
-    using Cirrious.MvvmCross.ViewModels;
-    using Cirrious.CrossCore.IoC;
-
-    namespace TipCalc.UI.Touch
-    {
-        [Register("AppDelegate")]
-        public partial class AppDelegate : MvxApplicationDelegate
-        {
-            UIWindow window;
-
-            public override bool FinishedLaunching(UIApplication app, NSDictionary options)
-            {
-                window = new UIWindow(UIScreen.MainScreen.Bounds);
-
-			    var presenter = new MvxTouchViewPresenter(this, window);
-
-			    var setup = new Setup(this, presenter);
-			    setup.Initialize();
-
-			    var startup = Mvx.Resolve<IMvxAppStart>();
-			    startup.Start();
-
-                window.MakeKeyAndVisible();
-
-                return true;
-            }
-        }
-    }
-
+	using MonoTouch.Foundation;
+	using MonoTouch.UIKit;
+	using Cirrious.MvvmCross.Touch.Platform;
+	using Cirrious.MvvmCross.Touch.Views.Presenters;
+	using Cirrious.MvvmCross.ViewModels;
+	using Cirrious.CrossCore;
+	
+	namespace TipCalc.UI.Touch
+	{
+		[Register("AppDelegate")]
+		public partial class AppDelegate : MvxApplicationDelegate
+		{
+			UIWindow window;
+	
+			public override bool FinishedLaunching(UIApplication app, NSDictionary options)
+			{
+				window = new UIWindow(UIScreen.MainScreen.Bounds);
+				
+				var presenter = new MvxTouchViewPresenter(this, window);
+	
+				var setup = new Setup(this, presenter);
+				setup.Initialize();
+	
+				var startup = Mvx.Resolve<IMvxAppStart>();
+				startup.Start();
+	
+				window.MakeKeyAndVisible();
+				
+				return true;
+			}
+		}
+	}
 
 ## Add your View
 
@@ -185,7 +149,7 @@ Together, this looks like:
 
 Create a Views folder
 
-Within this, add a new 'iPhone UIViewController' and call it `TipView`
+Within this, add a new 'iPhone View Controller' and call it `TipView`
 
 This will generate:
 
@@ -208,6 +172,8 @@ Drag/drop from the 'Object Library' to add:
 * a `UISlider` for editing the `Generosity` - this is like a `ProgressBar`
 * a `UILabel` for showing the `Tip` result  - this is like a `TextBlock`
 
+Set the Maximum Value of the `UISlider` to '100'.
+
 Using drag and drop, you should be able to quite quickly generate a design similar to:
 
 ![design](https://raw.github.com/slodge/MvvmCross/v3/v3Tutorial/Pictures/TipCalc_Touch_Design.png)
@@ -218,7 +184,7 @@ Once you have your UI drawn, you can then link those UI displayed fields to Obje
 
 After you have done this, then the Xamarin.iOS tools within Xamarin Studio will then automaticallly detect these changes and map those ObjectiveC fields to C# properties back in your iOS app.
 
-To start doing this, you need to open the 'Assistant Editor' from menu option 'View' -> 'Assistant Editor' -> 'Show Assistant Editor' within xCode. This will display a small pane with some ObjectiveC code in it - this is the 'Assistant Editor'
+To start doing this, you need to open the 'Assistant Editor' from menu option 'View' -> 'Assistant Editor' -> 'Show Assistant Editor' within xCode. This will display a small pane with some ObjectiveC code in it - this is the 'Assistant Editor'.  You may need to change the file shown in the 'Assistant Editor' from 'TipView.m' to 'TipView.h'.
 
 Once you have done this, then you can ctrl-click (right click) on each of the 3 `SubTotal`, `Generosity` and `Tip` fields in turn. 
 
@@ -285,35 +251,29 @@ What this code does is to generate 'in code' exactly the same type of data-bindi
 
 Altogether this looks like:
 
-	using System;
-	using System.Drawing;
-	using MonoTouch.Foundation;
-	using MonoTouch.UIKit;
-	using Cirrious.MvvmCross.Touch.Views;
-	using Cirrious.MvvmCross.Binding.BindingContext;
-	using TipCalc.Core;
-
+	using TipCalc.Core.ViewModels;
+	
 	namespace TipCalc.UI.Touch
 	{
 		public partial class TipView : MvxViewController
 		{
 			public new TipViewModel ViewModel
 			{
-				get { return (TipViewModel)base.ViewModel; }
+				get { return (TipViewModel) base.ViewModel; }
 				set { base.ViewModel = value; }
 			}
-
-			public TipView () : base ("TipView", null)
+	
+			public TipView() : base("TipView", null)
 			{
 			}
-			
-			public override void ViewDidLoad ()
+	
+			public override void ViewDidLoad()
 			{
-				base.ViewDidLoad ();
+				base.ViewDidLoad();
 				
-				this.CreateBinding (this.TipLabel).To( (TipViewModel vm) => vm.Tip ).Apply();
-				this.CreateBinding (this.SubTotalTextField).To( (TipViewModel vm) => vm.SubTotal ).Apply();
-				this.CreateBinding (this.GenerositySlider).To( (TipViewModel vm) => vm.Generosity).Apply(); 
+				this.CreateBinding(TipLabel).To((TipViewModel vm) => vm.Tip).Apply();
+				this.CreateBinding(SubTotalTextField).To((TipViewModel vm) => vm.SubTotal).Apply();
+				this.CreateBinding(GenerositySlider).To((TipViewModel vm) => vm.Generosity).Apply();
 			}
 		}
 	}
@@ -326,7 +286,7 @@ This is because the XIB format used in iOS is a lot less human manipulable and e
 
 Within this section of the tutorial all of our iOS bindings look like:
 
-		this.CreateBinding (this.TipLabel).To( (TipViewModel vm) => vm.Tip ).Apply();
+		this.CreateBinding(TipLabel).To((TipViewModel vm) => vm.Tip).Apply();
 
 what this line means is:
 
@@ -337,7 +297,7 @@ As with Android, this will be a `TwoWay` binding by default - which is different
 
 If you had wanted to specify the `TipLabel` property to use instead of relying on the default, then you could have done this with:
 
-		this.Bind (this.TipLabel, label => label.Text, (TipViewModel vm) => vm.Tip ); 
+		this.CreateBinding(TipLabel).For(label => label.Text).To((TipViewModel vm) => vm.Tip).Apply(); 
 
 In later topics we'll cover more on binding in iOS, including more on binding to non-default fields; other code-based binding code mechanisms; custom bindings; using `ValueConverter`s; and creating bound sub-views.
 

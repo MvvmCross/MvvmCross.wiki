@@ -10,25 +10,23 @@ To satisfy this we built a 'Core' Portable Class Library project which contained
 * our ViewModel - `TipViewModel`
 * our `App` which contains the application wiring, including the start instructions.
 
-We've then three User Interfaces - for Xamarin.Android, Xamarin.iOS and WindowsPhone:
+We then added User Interfaces for Xamarin.Android, Xamarin.iOS, Universal Windows Apps and Windows Phone Silverlight:
 
 ![Android](https://raw.github.com/slodge/MvvmCross/v3/v3Tutorial/Pictures/TipCalc_Android_Styled.png) ![v1](https://raw.github.com/slodge/MvvmCross/v3/v3Tutorial/Pictures/TipCalc_Touch_Sim.png) ![v1](https://raw.github.com/slodge/MvvmCross/v3/v3Tutorial/Pictures/TipCalc_WP_Emu.png)
 
-For our next project, let's shift to WindowsStore.
+For our next project, let's look at Windows 8.0.
 
-To create a WindowsStore MvvmCross UI, you can use the Visual Studio project template wizards, but here we'll instead build up a new project 'from empty', just as we did for the Core, Android, iOS and WindowsPhone projects.
+To create a Windows 8.0 MvvmCross UI, you can use the Visual Studio project template wizards, but here we'll instead build up a new project 'from empty', just as we did for the Core and other UI projects.
 
-Obviously, to work with WindowsStore, you will need to be working on the PC with Visual Studio
+## Create a new Windows 8.0 Project
 
-## Create a new WindowsStore Project
-
-Add a new project to your solution - a 'Blank App (XAML)' application with name `TipCalc.UI.WindowsStore`
+To create a Windows 8.0 app, you'll need to use Visual Studio 2012.  Add a new project to your solution - a 'Blank App (XAML)' application with name `TipCalc.UI.WindowsStore`
 
 Within this, you'll find the normal WindowsStore application constructs:
 
+* the 'Properties' folder with just the 'AssemblyInfo' file
 * the 'Assets' folder
 * the 'Common' folder
-* the 'Properties' folder with just the 'AssemblyInfo' file
 * the App.Xaml 'application' object
 * the MainPage.Xaml and MainPage.Xaml.cs files that define the default Page for this app
 * the 'Package.appxmanifest' configuration file
@@ -38,33 +36,13 @@ Within this, you'll find the normal WindowsStore application constructs:
 
 No-one really needs a `MainPage` :)
 
-## Add references
+## Install MvvmCross
 
-### Add references to CoreCross and MvvmCross - PCL versions
+In the Package Manager Console, enter...
 
-Add references to the new project for the portable libraries:
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
 
-* **Cirrious.CrossCore.dll** 
-   - core interfaces and concepts including Trace, IoC and Plugin management
-* **Cirrious.MvvmCross.dll** 
-   - Mvvm classes - including base classes for your views and viewmodels
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Portable/*
-
-### Add references to CoreCross and MvvmCross - WindowsStore specific versions
-
-Add references to the new project for the WindowsStore specific libraries:
-
-* **Cirrious.CrossCore.WindowsStore.dll** 
-* **Cirrious.MvvmCross.WindowsStore.dll** 
-
-Each of these extends the functionality of its PCL counterpart with WindowsStore specific additions.
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/WindowsStore/*
-
-Also, within that same folder you need to add:
-
-### Add a reference to TipCalc.Core.csproj
+## Add a reference to TipCalc.Core.csproj
 
 Add a reference to your `TipCalc.Core` project - the project we created in the last step which included:
 
@@ -126,7 +104,7 @@ To modify this `App.xaml.cs` for MvvmCross, we need to:
 
  * add these lines to allow it to create `Setup`, and to then initiate the `IMvxAppStart` `Start` navigation
 
-            var setup = new Setup(RootFrame);
+            var setup = new Setup(rootFrame);
             setup.Initialize();
 
             var start = Mvx.Resolve<IMvxAppStart>();
@@ -152,15 +130,6 @@ The page will generate:
 
 * TipView.xaml
 * TipView.xaml.cs
-
-Within Common you will also have new files added:
-
-* BindableBase.cs
-* BooleanNegationConverter.cs
-* BooleanToVisibilityConverter.cs
-* LayoutAwarePage.cs
-* RichTextColumns.cs
-* SuspensionManager.cs
 
 ### Convert LayoutAwarePage into an MvvmCross base view
 
@@ -213,29 +182,27 @@ To link `TipView` to `TipViewModel` create a `public new TipViewModel ViewModel`
         set { base.ViewModel = value; }
     }
 
-Remove the `LoadState` and `SaveState` methods.
-
 Altogether this looks like:
 
     using TipCalc.Core.ViewModels;
-    using TipCalc.UI.WindowsStore.Common;
-
+    
     namespace TipCalc.UI.WindowsStore.Views
     {
-        public sealed partial class TipView : LayoutAwarePage
+        public sealed partial class TipView : TipCalc.UI.WindowsStore.Common.LayoutAwarePage
         {
             public new TipViewModel ViewModel
             {
                 get { return (TipViewModel)base.ViewModel; }
                 set { base.ViewModel = value; }
             }
-
+    
             public TipView()
             {
                 this.InitializeComponent();
             }
         }
     }
+    
 
 ### Edit the XAML layout
 
@@ -243,11 +210,11 @@ Double click on the XAML file
 
 This will open the XAML editor within Visual Studio.
 
-Just as with the WindowsPhone, I won't go into much depth at all here about how to use the XAML or do the Windows data-binding. I'm assuming most readers are already coming from at least a little XAML background.
+Just as with the Universal Windows Apps and Windows Phone Silverlight, I won't go into much depth at all here about how to use the XAML or do the Windows data-binding. I'm assuming most readers are already coming from at least a little XAML background.
 
-To add the XAML user interface for our tip calculator, we will add a `ContentPanel` Grid just above the existing `<VisualStateManager.VisualStateGroups>` XAML node.
+To add the XAML user interface for our tip calculator, we will add a StackPanel before the existing `<VisualStateManager.VisualStateGroups>` XAML node.
 
-This `Content Panel` will include **almost** exactly the same XAML as we added to the WindowsPhone example - only the `Style` attributes are removed:
+This `StackPanel` will include **almost** exactly the same XAML as we added to the Windows Phone Silverlight example - only the `Style` attributes are removed:
 
 * a `StackPanel` container, into which we add:
   * some `TextBlock` static text

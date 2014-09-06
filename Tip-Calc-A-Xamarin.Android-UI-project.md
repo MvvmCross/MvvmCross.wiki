@@ -10,7 +10,7 @@ To satisfy this we built a 'Core' Portable Class Library project which contained
 * our ViewModel - `TipViewModel`
 * our `App` which contains the application wiring, including the start instructions.
 
-So we're now ready to add out first User Interface.
+We're now ready to add out first User Interface.
 
 So... let's start with Android.
 
@@ -18,56 +18,27 @@ To create an Android MvvmCross UI, you can use the Visual Studio project templat
 
 ## Create a new Android UI Project
 
-Add a new project to your solution - a 'Xamarin.Android' application with name `TipCalc.UI.Droid`
+Add a new project to your solution - a 'Blank App (Android)' application with name `TipCalc.UI.Droid`
 
 Within this, you'll find the normal Android application constructs:
 
 * the Assets folder
 * the Resources folder
-* the Activity1.cs
+* the MainActivity.cs
 
-## Delete Activity1.cs
+## Delete MainActivity.cs
 
-No-one really needs an `Activity1` :)
+No-one really needs an `MainActivity` :)
 
 Also, delete `Main.axml` in the /resources/Layout folder.
 
-## Add references
+## Install MvvmCross
 
-### Add references to CoreCross, Binding and MvvmCross - PCL versions
+In the Package Manager Console, enter...
 
-Add references to the new project for the portable libraries:
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
 
-* **Cirrious.CrossCore.dll** 
-   - core interfaces and concepts including Trace, IoC and Plugin management
-* **Cirrious.MvvmCross.Binding.dll** 
-   - DataBinding classes - which you'll mainly use from XML
-* **Cirrious.MvvmCross.dll** 
-   - Mvvm classes - including base classes for your views and viewmodels
-* **Cirrious.MvvmCross.Plugins.Json.dll** 
-   - Adds a PCL Newtonsoft.JSON.Net implementation - our Android UI application will use this to navigate between Activities (pages)
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Portable/*
-
-### Add references to CoreCross, Binding and MvvmCross - Droid specific versions
-
-Add references to the new project for the Xamarin.Android specific libraries:
-
-* **Cirrious.CrossCore.Droid.dll** 
-* **Cirrious.MvvmCross.Binding.Droid.dll** 
-* **Cirrious.MvvmCross.Droid.dll** 
-
-Each of these extends the functionality of its PCL counterpart with Android specific additions.
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Droid/*
-
-Also, within that same folder you need to add:
-
-* **System.Windows.dll** - *Android version* 
-   - This adds some core PCL adaptation - some 'type forwarding' allowing PCL libraries to access things like `System.Windows.ICommand` even though on Xamarin.Android there isn't really any `System.Windows`
-
-
-### Add a reference to TipCalc.Core.csproj
+## Add a reference to TipCalc.Core.csproj
 
 Add a reference to your `TipCalc.Core` project - the project we created in the last step which included:
 
@@ -80,7 +51,7 @@ Add a reference to your `TipCalc.Core` project - the project we created in the l
 
 This file can be found in https://github.com/slodge/MvvmCross/tree/v3/Cirrious/Cirrious.MvvmCross.Binding.Droid/ResourcesToCopy
 
-It needs to be copied to the `/Resources/Values` folder in your project.
+It needs to be copied to the `/Resources/Values` folder in your project with it's BuildAction set to AndroidResource.
 
 The contents of this file are very simple - but very technical. We'll return later to talk more about the nodes and attributes declared in this file, and about how they enable declarative data-binding. 
 
@@ -117,38 +88,29 @@ This class sits in the root namespace (folder) of our UI project and performs th
 Most of this functionality is provided for you automatically. Within your Droid UI project all you have to supply are:
 
 - your `App` - your link to the business logic and `ViewModel` content
-- some initialisation for the Json.Net plugin and for the navigation mechanism
 
 For `TipCalc` here's all that is needed in Setup.cs:
 
-    using Android.App;
     using Android.Content;
-    using Cirrious.MvvmCross.Droid.Platform;
-    using Cirrious.MvvmCross.Droid.Views;
-    using Cirrious.MvvmCross.ViewModels;
-    using TipCalc.Core;
+	using Cirrious.MvvmCross.Droid.Platform;
+	using Cirrious.MvvmCross.ViewModels;
+	using TipCalc.Core;
 
-    namespace TipCalc.UI.Droid
-    {
-        public class Setup : MvxAndroidSetup
-        {
-            public Setup(Context applicationContext) : base(applicationContext)
-            {
-            }
+	namespace TipCalc.UI.Droid
+	{
+		public class Setup : MvxAndroidSetup
+		{
+			public Setup(Context applicationContext)
+				: base(applicationContext)
+			{
+			}
 
-            protected override IMvxApplication CreateApp()
-            {
-                return new App();
-            }
-
-            protected override IMvxNavigationSerializer CreateNavigationSerializer()
-            {
-                Cirrious.MvvmCross.Plugins.Json.PluginLoader.Instance.EnsureLoaded(true);
-                return new MvxJsonNavigationSerializer();
-            }
-        }
-
-**Note:** You may wonder why the Json Navigation is initialized within your `Setup` code, while so much else initialization is done automatically for you. The reason behind this lies in the effort MvvmCross makes to minimize dependencies on external projects. By not including JSON.Net as a reference within MvvmCross itself, this enables developers to later choose a completely different serialization mechanism if they want to - e.g. they are free to choose `ServiceStack.Text`, `System.Xml.Serialization` or even some custom binary serializer.
+			protected override IMvxApplication CreateApp()
+			{
+				return new App();
+			}
+		}
+	}
 
 ## Add your View
 
@@ -291,7 +253,7 @@ In later topics, we'll return to show you more options for data-binding, includi
 
 With our AXML layout complete, we can now add the C# `Activity` which is used to display this content. For developers coming from XAML backgrounds, these `Activity` classes are roughly equivalent to `Page` objects in WindowsPhone on WindowsStore applications - they own the 'whole screen' and have a lifecycle which means that only one of them is shown at any one time.
 
-To create our `Activity` - which will also be our Mvvm `View`:
+To create our `Activity` - which will also be our MVVM `View`:
 
 * Create a Views folder within your TipCalc.UI.Droid project
 
@@ -305,7 +267,7 @@ To create our `Activity` - which will also be our Mvvm `View`:
 
  * be marked with the Xamarin.Android `Activity` attribute, marking it as the `MainLauncher` for the project
 
-            [Activity(MainLauncher=true)]
+            [Activity(Label = "Tip", MainLauncher=true)]
 
  * provide a `new ViewModel` Property to specify the type of ViewModel it expects - the `TipViewModel`
 

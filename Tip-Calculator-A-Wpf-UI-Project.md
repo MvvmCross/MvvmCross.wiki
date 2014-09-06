@@ -10,13 +10,13 @@ To satisfy this we built a 'Core' Portable Class Library project which contained
 * our ViewModel - `TipViewModel`
 * our `App` which contains the application wiring, including the start instructions.
 
-We've then three User Interfaces - for Xamarin.Android, Xamarin.iOS and WindowsPhone:
+We've then added User Interfaces - for Xamarin.Android, Xamarin.iOS, Windows Universal Apps, Windows Phone Silverlight and Windows Store:
 
 ![Android](https://raw.github.com/slodge/MvvmCross/v3/v3Tutorial/Pictures/TipCalc_Android_Styled.png) ![v1](https://raw.github.com/slodge/MvvmCross/v3/v3Tutorial/Pictures/TipCalc_Touch_Sim.png) ![v1](https://raw.github.com/slodge/MvvmCross/v3/v3Tutorial/Pictures/TipCalc_WP_Emu.png) ![v1](https://raw.github.com/slodge/MvvmCross/v3/v3Tutorial/Pictures/TipCalc_Store_Emu.png)
 
 For our next project, let's shift to Windows Desktop - via WPF - Windows Presentation Framework.
 
-Here we'll build up a new project 'from empty', just as we did for the Core, Android, iOS, WindowsPhone and WindowsStore projects.
+Here we'll build up a new project 'from empty', just as we did for the Core, Android, iOS, Windows Universal Apps, Windows Phone Silverlight and Windows Store projects.
 
 Obviously, to work with WPF, you will need to be working on the PC with Visual Studio
 
@@ -24,7 +24,7 @@ Obviously, to work with WPF, you will need to be working on the PC with Visual S
 
 Add a new project to your solution - a 'WPF Application' with name `TipCalc.UI.Wpf`
 
-**Important** - make sure this is at least **.Net4.5** - as this is the version required for PCL Profile104 - *goodbye, XP!*
+**Important** - make sure this is at least **.Net4.5** - as this is the version required for PCL Profile259 - *goodbye, XP!*
 
 Within this, you'll find the normal Wpf application constructs:
 
@@ -37,30 +37,13 @@ Within this, you'll find the normal Wpf application constructs:
 
 We do actually want a `MainWindow` for this app :)
 
-## Add references
+## Install MvvmCross
 
-### Add references to CoreCross and MvvmCross - PCL versions
+In the Package Manager Console, enter...
 
-Add references to the new project for the portable libraries:
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
 
-* **Cirrious.CrossCore.dll** 
-   - core interfaces and concepts including Trace, IoC and Plugin management
-* **Cirrious.MvvmCross.dll** 
-   - Mvvm classes - including base classes for your views and viewmodels
-
-Normally these will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Portable/*
-
-### Add a reference to MvvmCross - Wpf specific version
-
-Add a reference to the new project for the Wpf specific library:
-
-* **Cirrious.MvvmCross.Wpf.dll** 
-
-This extends the functionality of its PCL counterpart with Wpf specific additions.
-
-Normally this will be found in a folder path like *{SolutionRoot}/Libs/Mvx/Wpf/*
-
-### Add a reference to TipCalc.Core.csproj
+## Add a reference to TipCalc.Core.csproj
 
 Add a reference to your `TipCalc.Core` project - the project we created in the last step which included:
 
@@ -70,7 +53,7 @@ Add a reference to your `TipCalc.Core` project - the project we created in the l
 
 ## Add a Setup class
 
-Just as we said during the Android, iOS, WP and WindowsStore construction *Every MvvmCross UI project requires a `Setup` class*
+Just as we said during the construction of the other UI projects *Every MvvmCross UI project requires a `Setup` class*
 
 This class sits in the root namespace (folder) of our UI project and performs the initialisation of the MvvmCross framework and your application, including:
 

@@ -236,7 +236,7 @@ For our Tip Calculation app:
 
              Mvx.RegisterType<ICalculation, Calculation>();
 
-  this line tells the MvvmCross framework that whenever any code requests an `ICalculation` reference, then the framework should create a new instance of `Calculation`
+  this line tells the MvvmCross framework that whenever any code requests an `ICalculation` reference, then the framework should create a new instance of `Calculation`. Note the single static class `Mvx` which acts as a single place for both registering and resolving interfaces and their implementations.
 
 * we want the app to start with the `TipViewModel`
 
@@ -247,6 +247,7 @@ For our Tip Calculation app:
 
 So here's what App.cs looks like:
 
+    using Cirrious.CrossCore;
     using Cirrious.CrossCore.IoC;
     using Cirrious.MvvmCross.ViewModels;
 	using TipCalc.Core.Services;

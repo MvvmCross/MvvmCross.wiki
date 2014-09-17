@@ -176,7 +176,7 @@ The page will generate:
 
 ### Turn TipView into the MvvmCross View for TipViewModel
 
-Open the TipView.cs file.
+Open the TipView.xaml.cs file.
 
 Change the class to inherit from `MvxWpfView`
 

@@ -47,7 +47,7 @@ This needs to be removed from both the WindowsCommon.Windows and WindowsCommon.W
 
 In the Package Manager Console, enter...
 
-    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries
 
 ## Add a reference to TipCalc.Core.csproj
 

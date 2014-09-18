@@ -54,9 +54,7 @@ No-one really needs a `Class1` :)
 
 In the Package Manager Console, enter...
 
-    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
-
-We use the `-Pre` flag as this provides us with the beta packages supporting Profile259 and Universal Windows Apps.
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries
 
 ## Add the Tip Calculation service
 

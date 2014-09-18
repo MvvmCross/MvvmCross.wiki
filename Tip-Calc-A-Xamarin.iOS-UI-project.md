@@ -34,7 +34,7 @@ Within this, you'll find the normal iOS application constructs:
 
 ## Install MvvmCross
 
-Click the `Add Packages...` item in the `Project` menu.  Tick `Show pre-release packages`.  Install `MvvmCross.HotTuna.MvvmcrossLibraries`.
+Click the `Add Packages...` item in the `Project` menu.  Install `MvvmCross.HotTuna.MvvmcrossLibraries`.
 
 ## Add a reference to TipCalc.Core.csproj
 

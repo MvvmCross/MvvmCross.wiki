@@ -41,7 +41,7 @@ We do actually want a `MainWindow` for this app :)
 
 In the Package Manager Console, enter...
 
-    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries -Pre
+    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries
 
 ## Add a reference to TipCalc.Core.csproj
 

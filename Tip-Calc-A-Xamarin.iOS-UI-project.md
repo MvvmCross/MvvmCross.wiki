@@ -240,9 +240,9 @@ This makes `ViewDidLoad` a perfect place for us to call some data-binding extens
 	{
 		base.ViewDidLoad ();
 		
-		this.Bind (this.TipLabel, (TipViewModel vm) => vm.Tip ); 
-		this.Bind (this.SubTotalTextField, (TipViewModel vm) => vm.SubTotal );
-		this.Bind (this.GenerositySlider, (TipViewModel vm) => vm.Generosity );
+		this.CreateBinding(TipLabel).To((TipViewModel vm) => vm.Tip).Apply();
+		this.CreateBinding(SubTotalTextField).To((TipViewModel vm) => vm.SubTotal).Apply();
+		this.CreateBinding(GenerositySlider).To((TipViewModel vm) => vm.Generosity).Apply();	
 	}
    
 What this code does is to generate 'in code' exactly the same type of data-binding information as we generated 'in XML' in Android.

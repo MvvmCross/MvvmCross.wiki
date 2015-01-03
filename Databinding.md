@@ -825,7 +825,7 @@ To add these properties to your Windows Phone, Store or WPF MvvmCross app:
 
  - phone
  
-       xmlns:mvx="clr-namespace:mvx;assembly=Cirrous.MvvmCross.BindingEx.WindowsPhone"
+       xmlns:mvx="clr-namespace:mvx;assembly=Cirrious.MvvmCross.BindingEx.WindowsPhone"
  
  - store
  
@@ -833,7 +833,7 @@ To add these properties to your Windows Phone, Store or WPF MvvmCross app:
         
  - WPF
 
-       xmlns:mvx="clr-namespace:mvx;assembly=Cirrous.MvvmCross.BindingEx.Wpf"
+       xmlns:mvx="clr-namespace:mvx;assembly=Cirrious.MvvmCross.BindingEx.Wpf"
 
 
 - in your Xaml files you can now include bindings within tags such as:

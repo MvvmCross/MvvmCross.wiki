@@ -135,7 +135,7 @@ To see an example of this, let's set up a simple Android application.
 	          	{
 	                get
 	                {
-	                    return new MvxCommand(() => ShowViewModel<SecondViewModel>();
+	                    return new MvxCommand(() => ShowViewModel<SecondViewModel>());
 	                }
 	        	}
 	        }		
@@ -286,7 +286,7 @@ If you are using the 'default' presenters on each platform, then you can close t
        	{
                 get
                 {
-	                    return new MvxCommand(() => Close(this);
+	                    return new MvxCommand(() => Close(this));
                 }
        	}
 

@@ -386,7 +386,7 @@ If you override options as:
       {
           return new MvxIocOptions() 
           {
-                    PropertyInjectorOptions = new MvxPropertyInjectorOptions.MvxInject
+                    PropertyInjectorOptions = MvxPropertyInjectorOptions.MvxInject
           }; 
       }
 

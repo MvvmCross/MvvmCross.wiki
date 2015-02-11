@@ -1,8 +1,6 @@
-ss high level objects
-
 Deployed MvvmCross applications consist of two parts:
 
-- the "core"  - containing all the ViewModels, Services, Models and 'business' code
+- the "core" - containing all the ViewModels, Services, Models and 'business' code
 - the "ui" - containing the Views and platform specific code for interacting with the "core"
 
 For a multi-platform application, it's typical for there to be:
@@ -11,7 +9,7 @@ For a multi-platform application, it's typical for there to be:
 - a "ui" project per platform written as a native project for the current target platform.
 - optionally some "plugins" - each one containing a PCL part and native parts - each one providing reusable abstractions of native functionality such as camera, geolocation, accelerometer, files, etc
 
-This is the way that MvvmCross encourages people to write their applications, and this guide will . However, other approaches are possible - e.g. a single project can include both "core" and "ui", or multiple "core" projects can be written using copy-and-paste or using a technique such as file-linking
+This is the way that MvvmCross encourages people to write their applications, and this guide will. However, other approaches are possible - e.g. a single project can include both "core" and "ui", or multiple "core" projects can be written using copy-and-paste or using a technique such as file-linking
 
 ##Some key MvvmCross objects
 
@@ -25,7 +23,7 @@ There are a few key objects within an MvvmCross application:
 
 - in each "ui", there are:
  - the native `Application` object - responsible for native lifecycle events - on each platform this object is a platform-specific class
- - an MvvmCross `Setup` class - resposnible for 'bootstraping' MvvmCross, your 'core' and your 'ui'
+ - an MvvmCross `Setup` class - responsible for 'bootstraping' MvvmCross, your 'core' and your 'ui'
  - one or more `Views` - each one responsible for presenting one of your `ViewModels`
  - a `Presenter` - responsible for deciding how `Views` are shown
  - custom UI code - for controls, gestures, events, etc
@@ -44,7 +42,7 @@ When an MvvmCross app starts on a native project, then:
  - the `Setup` will then configure the UI side of the project - especially things like lookup tables for views
  - finally the `Setup` will start the MvvmCross binding engine (if needed)
 - with `Setup` complete, your native Application can then actually start.
-- to do this, it requests a reference to the `Start` object and call `Start()` on it 
+- to do this, it requests a reference to the `Start` object and calls `Start()` on it 
 - after this, the app will start presenting `ViewModels` using databound `Views`
 
 ##The MvvmCross Core
@@ -57,13 +55,13 @@ An MvvmCross Core project provides:
  
 ### App.cs
 
-In each MvvmCross application there should be one and only one `App`
+In each MvvmCross application there should be one and only one `App`.
 
 This `App` is not to be confused with the `ApplicationDelegate` in iOS, or with the `Application` objects in Android or Windows. Those native objects are there to provide the lifecycle of the native platform-specific code.
 
 Instead, this `App` in MvvmCross is there to assist with the lifecycle of your ViewModels and your services, models, etc
 
-The key method within an `App` are:
+The key methods within an `App` are:
 
 - `Initialize` - called on start up
 - `FindViewModelLocator(MvxViewModelRequest request)` - used to find the object which provides `ViewModels` during navigation
@@ -97,14 +95,14 @@ This `App`:
 
 - within Initialize
  - looks within the current `Assembly` (the "core" Assembly) and uses Reflection to register all classes ending in `Service` as lazily-constructed singletons
- - call `RegisterAppStart<TViewModel>` to create and register a very simple `IMvxAppStart` implementation - an implementation which always shows a single `FirstViewModel` when `Start()` is called
+ - calls `RegisterAppStart<TViewModel>` to create and register a very simple `IMvxAppStart` implementation - an implementation which always shows a single `FirstViewModel` when `Start()` is called
 - uses the default `ViewModelLocator` - this default uses naming conventions to locate and construct `ViewModels` and creates a new `ViewModel` for each and every request from a `View`
 
 If you wanted to use a custom `IMvxAppStart` object, see https://github.com/slodge/MvvmCross/wiki/Customising-using-App-and-Setup.
 
 ### ViewModels
 
-In each MvvmCross 'core' application your `ViewModels` provide containers for the state and the behaviour for your User Inteface.
+In each MvvmCross 'core' application your `ViewModels` provide containers for the state and the behaviour for your User Interface.
 
 Typically they do this using:
 
@@ -470,7 +468,7 @@ One important thing to note, is that by default `View`s are associated with `Vie
 
 ###A Presenter
 
-Each UI Platform provides a `Presenter` which implement `IMvxViewPresenter`
+Each UI Platform provides a `Presenter` which implements `IMvxViewPresenter`.
 
 In default applications, the `Presenter` used normally fills the entire screen with a `Page` and allows back button navigation to previous pages.
 

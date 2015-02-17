@@ -94,8 +94,10 @@ If you do want to override some of the Setup, then the rest of this document des
 There are three key methods where application specific initialisation might be added
 
 1. `App.Initialize` - this is the place where all cross-platform app initialisation should occur. In general it is the **first choice** for all app-specific initialization. Only use the `Setup`-based methods if you need platform-specific code injected
+
 1. `Setup.InitializeFirstChance` - a "first blood" placeholder for any steps you want to take before any of the later steps happen
-1. `Setup.InitializeLastChance` - a "last ditch" placeholder for any steps you want to take after all of earlier steps have happened.
+
+1. `Setup.InitializeLastChance` - a "last ditch" placeholder for any steps you want to take after all of earlier steps have happened.  Note that the iOS and Android base classes configure binding within this method so you must call `base.InitializeLastChance` if you implement this method.
 
 In this section, we'll only introduce some of the possibilities for creating and registering objects during initialize and setup. For a more in-depth introduction to MvvmCross IoC, see [Service Location and Inversion of Control](https://github.com/slodge/MvvmCross/wiki/Service-Location-and-Inversion-of-Control).
 

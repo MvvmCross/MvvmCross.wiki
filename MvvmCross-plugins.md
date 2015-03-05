@@ -1177,7 +1177,7 @@ Once opened/created, SQLite database connections can be used like:
     connection.Update(item);
     
     // Delete
-    connection.Delete(item)l
+    connection.Delete(item);
     
     // Select
     var item = connection.Table<CollectedItem>.FirstOrDefault(x => x.Id == 42);

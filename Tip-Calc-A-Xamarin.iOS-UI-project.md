@@ -22,7 +22,7 @@ Also, to work with iPhone, for now we will switch to working on the Mac with Xam
 
 ## Create a new iOS UI Project
 
-Add a new project to your solution - a 'Empty Project' iPhone application with name `TipCalc.UI.Touch`
+Add a new project to your solution - a 'Blank App (iPhone)' application with name `TipCalc.UI.Touch`
 
 Within this, you'll find the normal iOS application constructs:
 
@@ -61,10 +61,10 @@ Most of this functionality is provided for you automatically. Within your iOS UI
 
 For `TipCalc` here's all that is needed in Setup.cs:
 
-    using System;
     using Cirrious.MvvmCross.Touch.Platform;
     using TipCalc.Core;
     using Cirrious.MvvmCross.Touch.Views.Presenters;
+    using Cirrious.MvvmCross.ViewModels;
 
     namespace TipCalc.UI.Touch
     {
@@ -75,7 +75,7 @@ For `TipCalc` here's all that is needed in Setup.cs:
 		    {
 		    }
 
-		    protected override Cirrious.MvvmCross.ViewModels.IMvxApplication CreateApp ()
+		    protected override IMvxApplication CreateApp ()
 		    {
 			    return new App();
 		    }
@@ -110,38 +110,38 @@ To use this `AppDelegate` within MvvmCross, we need to:
 
 Together, this looks like:
 
-	using MonoTouch.Foundation;
-	using MonoTouch.UIKit;
-	using Cirrious.MvvmCross.Touch.Platform;
-	using Cirrious.MvvmCross.Touch.Views.Presenters;
-	using Cirrious.MvvmCross.ViewModels;
-	using Cirrious.CrossCore;
-	
-	namespace TipCalc.UI.Touch
-	{
-		[Register("AppDelegate")]
-		public partial class AppDelegate : MvxApplicationDelegate
-		{
-			UIWindow window;
-	
-			public override bool FinishedLaunching(UIApplication app, NSDictionary options)
-			{
-				window = new UIWindow(UIScreen.MainScreen.Bounds);
-				
-				var presenter = new MvxTouchViewPresenter(this, window);
-	
-				var setup = new Setup(this, presenter);
-				setup.Initialize();
-	
-				var startup = Mvx.Resolve<IMvxAppStart>();
-				startup.Start();
-	
-				window.MakeKeyAndVisible();
-				
-				return true;
-			}
-		}
-	}
+    using Cirrious.CrossCore;
+    using Cirrious.MvvmCross.Touch.Platform;
+    using Cirrious.MvvmCross.Touch.Views.Presenters;
+    using Cirrious.MvvmCross.ViewModels;
+    using Foundation;
+    using UIKit;
+
+    namespace TipCalc.UI.Touch
+    {
+        [Register("AppDelegate")]
+        public partial class AppDelegate : MvxApplicationDelegate
+        {
+            UIWindow window;
+
+            public override bool FinishedLaunching(UIApplication app, NSDictionary options)
+            {
+                window = new UIWindow(UIScreen.MainScreen.Bounds);
+
+                var presenter = new MvxTouchViewPresenter(this, window);
+
+                var setup = new Setup(this, presenter);
+                setup.Initialize();
+
+                var startup = Mvx.Resolve<IMvxAppStart>();
+                startup.Start();
+
+                window.MakeKeyAndVisible();
+
+                return true;
+            }
+        }
+    }
 
 ## Add your View
 
@@ -251,9 +251,11 @@ What this code does is to generate 'in code' exactly the same type of data-bindi
 
 Altogether this looks like:
 
+        using Cirrious.MvvmCross.Binding.BindingContext;
+        using Cirrious.MvvmCross.Touch.Views;
 	using TipCalc.Core.ViewModels;
 	
-	namespace TipCalc.UI.Touch
+	namespace TipCalc.UI.Touch.Views
 	{
 		public partial class TipView : MvxViewController
 		{

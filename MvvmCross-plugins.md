@@ -211,7 +211,8 @@ Then on each platform you would provide a platform specific implementation - e.g
 - Android -`Acme.Vibrate.Droid.dll` 
 - iOS - `Acme.Vibrate.Touch.dll` 
 - WindowsPhone - `Acme.Vibrate.WindowsPhone.dll` 
-- WindowsStore - `Acme.Vibrate.WindowsStore.dll` 
+- WindowsStore - `Acme.Vibrate.WindowsStore.dll`
+- WindowsCommon - `Acme.Vibrate.WindowsCommon.dll`
 - Wpf - `Acme.Vibrate.Wpf.dll` 
 
 #### Writing a configurable plugin

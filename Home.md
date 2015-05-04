@@ -21,6 +21,7 @@ The Tip Calc tutorial:
 *   **[A Xamarin.iOS UI project](/MvvmCross/MvvmCross/wiki/Tip-Calc-A-Xamarin.iOS-UI-project)**
 *   **[A Windows Phone UI Project](/MvvmCross/MvvmCross/wiki/Tip-Calc-A-Windows-Phone-UI-Project)**
 *   **[A Windows Store Project](/MvvmCross/MvvmCross/wiki/Tip-Calc-Windows-Store-Project)**
+*   **[A Universal Windows App UI Project](/MvvmCross/MvvmCross/wiki/Tip-Calc-A-Universal-Windows-App-UI-Project)**
 *   **[A Wpf UI Project](/MvvmCross/MvvmCross/wiki/Tip-Calculator-A-Wpf-UI-Project)**
 *   **[Tip Calculator -  A recap](/MvvmCross/MvvmCross/wiki/Tip-Calculator---A-recap)**
 

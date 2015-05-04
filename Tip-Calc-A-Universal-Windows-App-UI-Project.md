@@ -490,6 +490,24 @@ In the designer, this will look like:
 
 ![Designer](https://raw.githubusercontent.com/sequence/MvvmCross/universalapping/v3Tutorial/Pictures/TipCalc_WindowsCommonWindowsPhone_Designer.png)
 
+### The navigation cache
+
+Universal Windows Phone apps seem to differ from Silverlight Windows Phone apps in that the default page navigation cache mechanism has changed. While Silverlight Windows Phone apps have built-in support for caching pages in forward/backward navigation, universal Windows Phone apps do not and need the NavigationHelper class and setting the NavigationCacheMode property of a Page to "Required" to provide this. This tutorial already shows you how to make use of the NavigationHelper. 
+
+If you set the NavigationCacheMode property of a Page to "Required" and navigate backwards or forwards, the view is retrieved from the cache. This includes the ViewModel property of the view. While this doesn't create a problem when navigating backwards, it does when you navigate forward! If you already have cached a view with a particular state (loading from the init parameters into the viewmodel), that state is also retrieved from the cache and you'll end up with a view with an 'old' viewmodel state.
+
+To counter this, you must set the viewmodel to null when navigating to a page:
+```
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            if (e.NavigationMode == NavigationMode.New)
+                ViewModel = null;
+
+            base.OnNavigatedTo(e);
+            this.navigationHelper.OnNavigatedTo(e);
+        }
+```
+
 ## The Universal Windows App is complete!
 
 At this point you should be able to run your application.

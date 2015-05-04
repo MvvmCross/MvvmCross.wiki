@@ -365,6 +365,8 @@ To link `TipView` to `TipViewModel` create a `public new TipViewModel ViewModel`
         set { base.ViewModel = value; }
     }
 
+Note: You can also use the generic view class MvxWindowsPage<TViewModel> where you can provide a viewmodel generic parameter, which will already have such a type-specific ViewModel property.
+
 Remove the `NavigationHelper_LoadState` and `NavigationHelper_SaveState` methods.
 
 Altogether this looks like:

@@ -574,6 +574,12 @@ uses the literal 100 to provide a way of translating a `Ratio` into a `Percentag
 
 Or a binding:
 
+    Value 'True'
+    
+uses a literal string which is automatically converted to a boolean if Value is a boolean property.
+
+Or a binding:
+
     Value Format('Hello {1} - today is {0:ddd MMM yyyy}', TheDate, Name)
     
 uses a literal string to assist formating `TheDate` and `Name`

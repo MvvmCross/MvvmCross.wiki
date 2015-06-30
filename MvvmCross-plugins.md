@@ -1025,7 +1025,7 @@ If you want to use this `IMvxPictureChooserTask` effectively and reliably on And
 
 There is a simple demo for `IMvxPictureChooserTask` in [PictureTaking](https://github.com/slodge/MvvmCross-Tutorials/tree/master/PictureTaking) - however, this simple demo doesn't currently show this full Android technique. 
 
-**Note:** On WindowsPhone, an additional implementation is available:
+**Note:** On Windows Phone 8.0, an additional implementation is available:
 
     public interface IMvxCombinedPictureChooserTask
     {
@@ -1045,6 +1045,41 @@ or:
 Finally, the `PictureChooser` plugin also provides an "InMemoryImage" ValueConverter - `MvxInMemoryImageValueConverter`. This value converter allows images to be decoded from byte arrays for use on-screen.
 
 The "InMemoryImage" ValueConverter can be seen in use in the PictureTaking sample - see https://github.com/slodge/MvvmCross-Tutorials/tree/master/PictureTaking.
+
+#### Windows Phone 8.1
+Windows Phone 8.1 and Windows 8.1 API hasn't converged entirely and there are differences in how pictures are handled. If you want to choose pictures from the gallery, you need to implement a `EventHandler` on your `Page`, which listens to `Activated` events. This is due to the picture data is returned on that event on Windows Phone 8.1.
+
+Hence in your constructor of your page add:
+
+```
+var view = CoreApplication.GetCurrentView();
+view.Activated += ViewOnActivated;
+```
+
+The `ViewOnActivated` `EventHandler` will look something like this:
+
+```
+private void ViewOnActivated(CoreApplicationView sender, IActivatedEventArgs args)
+{
+    var continuationArgs = args as FileOpenPickerContinuationEventArgs;
+    if (continuationArgs == null) return;
+
+    ViewModel.ContinueFileOpenPicker(args);
+}
+```
+
+The `ContinueFileOpenPicker()` method in the `ViewModel` simply calls the same method on the `IMvxPictureChooserTask`:
+
+```
+public void ContinueFilePicker(object args)
+{
+    if (_currentChooserTask == null) return;
+            
+    _currentChooserTask.ContinueFileOpenPicker(args);
+}
+```
+
+If you don't want to expose this method in your `ViewModel`, the alternative is to pass a message using `IMvxMessenger` instead.
 
 ### Reflection
 

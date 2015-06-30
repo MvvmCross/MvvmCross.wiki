@@ -21,6 +21,7 @@
     - [Network](#network)
     - [PhoneCall](#phonecall)
     - [PictureChooser](#picturechooser)
+        - [Windows Phone 8.1](#picturechooserwp81)
     - [Reflection](#reflection)
     - [ResourceLoader](#resourceloader)
     - [Share](#share)
@@ -1046,7 +1047,7 @@ Finally, the `PictureChooser` plugin also provides an "InMemoryImage" ValueConve
 
 The "InMemoryImage" ValueConverter can be seen in use in the PictureTaking sample - see https://github.com/slodge/MvvmCross-Tutorials/tree/master/PictureTaking.
 
-#### Windows Phone 8.1
+#### Windows Phone 8.1 <a name="picturechooserwp81" />
 Windows Phone 8.1 and Windows 8.1 API hasn't converged entirely and there are differences in how pictures are handled. If you want to choose pictures from the gallery, you need to implement a `EventHandler` on your `Page`, which listens to `Activated` events. This is due to the picture data is returned on that event on Windows Phone 8.1.
 
 Hence in your constructor of your page add:

@@ -46,34 +46,6 @@ Add a reference to your `TipCalc.Core` project - the project we created in the l
 * your `TipViewModel` 
 * your `App` wiring.
 
-
-## Add the MvvmCross Android binding resource file
-
-This file can be found in https://github.com/slodge/MvvmCross/tree/v3/Cirrious/Cirrious.MvvmCross.Binding.Droid/ResourcesToCopy
-
-It needs to be copied to the `/Resources/Values` folder in your project with it's BuildAction set to AndroidResource.
-
-The contents of this file are very simple - but very technical. We'll return later to talk more about the nodes and attributes declared in this file, and about how they enable declarative data-binding. 
-
-For now, the only line we will use is the core data-binding attribute: `MvxBind` 
-
-	<?xml version="1.0" encoding="utf-8"?>
-	<resources>
-	  <declare-styleable name="MvxBinding">
-		**<attr name="MvxBind" format="string"/>**
-		<attr name="MvxLang" format="string"/>
-	  </declare-styleable>
-	  <declare-styleable name="MvxListView">
-		<attr name="MvxItemTemplate" format="string"/>
-		<attr name="MvxDropDownItemTemplate" format="string"/>
-	  </declare-styleable>
-	  <item type="id" name="MvxBindingTagUnique"/>
-	  <declare-styleable name="MvxImageView">
-		<attr name="MvxSource" format="string"/>
-	  </declare-styleable>
-	</resources>
-
-
 ## Add a Setup class
 
 Every MvvmCross UI project requires a `Setup` class.

@@ -405,16 +405,21 @@ In order to do this, you must supply the MvvmCross binding system with a list of
 
 To do this, you can override the `Setup` property `AndroidViewAssemblies`:
 
-        protected override IList<Assembly> AndroidViewAssemblies
-        {
-            get
-            {
-            	var toReturn = base.AndroidViewAssemblies;
-            	toReturn.Add(typeof(CheeseBaron.ExcellentViews.Pages).Assembly);
-                return toReturn;
+        protected override IList<Assembly> AndroidViewAssemblies {
+            get {
+                return new List<Assembly>(base.AndroidViewAssemblies) {
+                    typeof (CheeseBaron.ExcellentViews.Pages).Assembly,
+                    typeof (AnyAdditionalViewType).Assembly
+                };
             }
         }
 
+Or as an expression body property in C# 6:
+
+        protected override IList<Assembly> AndroidViewAssemblies => new List<Assembly>(base.AndroidViewAssemblies) {
+            typeof (CheeseBaron.ExcellentViews.Pages).Assembly,
+            typeof (AnyAdditionalViewType).Assembly
+        };
 
 For more on writing Custom Views, see the N=18 and N=19 steps in N+1 - todo-link
 

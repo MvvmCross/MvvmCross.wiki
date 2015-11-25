@@ -764,15 +764,15 @@ The basic use of the `Messenger` is:
 
 - define the classes which will create and send these Messages - e.g. a `LocationService` might create and send `LocationMessage`s using
 
-       var message = new LocationMessage(
-           this,
-           location.Coordinates.Latitude,
-           location.Coordinates.Longitude
-           );
+	    var message = new LocationMessage(
+	        this,
+	        location.Coordinates.Latitude,
+	        location.Coordinates.Longitude
+	        );
+	    
+	    _messenger.Publish(message);
 
-       _messenger.Publish(message);
-
-- define the classes which will subscribe to and receive these messages. Each of these classes must call one of the `Subscribe` methods on the `IMvxMessenger` and **must store the returned token**. For example part of a ViewModel receivin `LocationMessage`s might look like:
+- define the classes which will subscribe to and receive these messages. Each of these classes must call one of the `Subscribe` methods on the `IMvxMessenger` and **must store the returned token**. For example part of a ViewModel receiving `LocationMessage`s might look like:
 
 	    public class LocationViewModel 
 			: MvxViewModel
@@ -812,7 +812,7 @@ This GC-based unsubscription will occur whenever the subscription token returned
 
      public void MayNotEverReceiveAMessage()
      {
-         var token = _messenger.Subscribe<MyMessage>((message) => {
+         var token = _messenger.Subscribe<MyMessage>(message => {
              Mvx.Trace("Message received!");
          });
          // token goes out of scope now 
@@ -823,7 +823,7 @@ This GC-based unsubscription will occur whenever the subscription token returned
 For any code wishing to observe the current subscription status on any message type (including subscriptions that have been requested with a named string `tag`) then this can be done:
 
 - using the `HasSubscriptionsFor` and `CountSubscriptionsFor` methods
-- by subscribing for `MvxSubscriberChangeMessage` messages - the Messenger itself publishes these `MvxSubscriberChangeMessage` messages whenever subscriptions are made, are removed or have expired.
+- by subscribing for `MvxSubscriberChangeMessage` messages - the Messenger itself publishes these `MvxSubscriberChangeMessage` messages whenever subscriptions are made, are removed, or have expired.
 
 	    public class MvxSubscriberChangeMessage : MvxMessage
 	    {

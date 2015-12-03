@@ -120,7 +120,7 @@ So now create a ViewModels folder in our project, and in this folder add a new `
             {
                 _subTotal = 100;
                 _generosity = 10;
-                Recalcuate();
+                Recalculate();
                 base.Start();
             }
 
@@ -129,7 +129,7 @@ So now create a ViewModels folder in our project, and in this folder add a new `
             public double SubTotal
             {
                 get { return _subTotal; }
-                set { _subTotal = value; RaisePropertyChanged(() => SubTotal); Recalcuate(); }
+                set { _subTotal = value; RaisePropertyChanged(() => SubTotal); Recalculate(); }
             }
 
             private int _generosity;
@@ -137,7 +137,7 @@ So now create a ViewModels folder in our project, and in this folder add a new `
             public int Generosity
             {
                 get { return _generosity; }
-                set { _generosity = value; RaisePropertyChanged(() => Generosity); Recalcuate(); }
+                set { _generosity = value; RaisePropertyChanged(() => Generosity); Recalculate(); }
             }
 
             private double _tip;
@@ -145,10 +145,10 @@ So now create a ViewModels folder in our project, and in this folder add a new `
             public double Tip
             {
                 get { return _tip; }
-                set { _tip = value; RaisePropertyChanged(() => Tip);}
+                private set { _tip = value; RaisePropertyChanged(() => Tip);}
             }
 
-            private void Recalcuate()
+            private void Recalculate()
             {
                 Tip = _calculation.TipAmount(SubTotal, Generosity);
             }

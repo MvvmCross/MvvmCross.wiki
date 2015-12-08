@@ -149,7 +149,7 @@ Alternatively, if you prefer not to use this Reflection based registration, then
             Mvx.RegisterType<IBeer, Beer>();
             Mvx.RegisterType<IWine, Wine>();
 
-The choice is **your's**
+The choice is **yours**
 
 ## Constructor Injection
 

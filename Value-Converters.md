@@ -501,11 +501,11 @@ When specifying a binding, you can also provide a `FallbackValue` - see [wiki/Da
   
 Note that in 'normal binding' `FallbackValue`s are not themselves passed through the ValueConverter. So, this conversion is **not** correct:
 
-     local:MvxBind="Text Visibility(IsEnabled), FalllbackValue=false"
+     local:MvxBind="Text Visibility(IsEnabled), FallbackValue=false"
 
 If you do want to pass a `FallbackValue` through the Value Converter then you can do this using recursive binding syntax within the `Tibet` binding engine - e.g.
 
-     local:MvxBind="Text Visibility((IsEnabled, FalllbackValue=false))"
+     local:MvxBind="Text Visibility((IsEnabled, FallbackValue=false))"
 
 ### Tibet: ValueCombiners
 

@@ -11,17 +11,12 @@ With all items, please do think about how some of them might be achievable throu
 
 The bigger items:
 
-- The SQLite plugin - this really needs some work to get it up to full `async` beauty, to get it QA'd, to change it over so it uses the MSOpen nuget packages, etc - currently started by tsheal
-
 - Android: 
-   - fragments need working through much more, and saving/rehydration needs reworking at both the Activity and Fragment level.
    - some samples of BroadcastReceivers and Background Tasks (and maybe content providers too) would be great to have.
 
 - Adding a new async assembly - to add some async APIs for MvvmCross (not sure what these are right now - so maybe best to just start with a new non-Mvx assembly and to experiment - then pull them into the "official" namespace after we've worked them out)
 
 - Integrating "Jupiter" - I think that's codename for the fast approaching WinPhone 8.1 and WinStore combined "Universal" Xaml project type.
-
-- Sorting out the repo in terms of plugins - https://github.com/MvvmCross/MvvmCross/issues/462
 
 - Taking AutoViews to the next level... this is quite vague at present...
 

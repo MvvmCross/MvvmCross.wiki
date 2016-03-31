@@ -899,14 +899,12 @@ For more on Rio MethodBinding see N=36 on http://slodge.blogspot.co.uk/2013/07/n
 
 ### Network
 
-The original purpose of the `Network` plugin was to provide `IMvxReachability` **on iOS only**
+The purpose of the `Network` plugin was to provide `IMvxReachability`
 
     public interface IMvxReachability
     {
         bool IsHostReachable(string host);
     }
-
-**Note:** this interface is currently implemented on iOS only, although some contributors are working on other platforms (e.g. for Android see https://github.com/slodge/MvvmCross/issues/362)
 
 Since this original purpose, Network has now further been expanded to provide a simple Rest implementation - and this is available on Droid, Touch, WindowsPhone, WindowsStore and Wpf.
 

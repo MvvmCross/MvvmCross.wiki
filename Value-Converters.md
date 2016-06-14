@@ -99,10 +99,10 @@ The `object parameter` parameter is a general purpose field which you can use in
 
 - you might choose to use a binding in Droid like:
 
-      local:MvxBind="Value Power(CurrentValue, 2)"
-      
+        local:MvxBind="Value Power(CurrentValue, 2)"
+
   or:
- 
+
       local:MvxBind="Value CurrentValue, Converter=Power, ConverterParameter=2"
   
   Both of these would result in the Power ValueConverter being passed a parameter value of `long` 2.
@@ -267,7 +267,7 @@ This may sound complicated… but actually it is quite simple.
      
 - After this is done, then the ValueConverters `Foo` and `Bar` will be available for use within 'Tibet' bindings - e.g. as:
 
-     	 <TextBlock mvx:Bi.nd="Text Foo(Name)" />
+     	 <TextBlock mvx:Bind="Text Foo(Name)" />
 
  
 ### Using platform-specific Value Converters
@@ -312,7 +312,7 @@ To use these converters on each platform, use:
 
   or:
      
-        mvx:Bi.nd="Visibility Visibility(VMProperty)"
+        mvx:Bind="Visibility Visibility(VMProperty)"
   
 Note: to use the Visibility converters at design-time on the Windows platforms, you can include the design-time helper objects - `MvxVisibilityDesignTimeHelper` - these can be used as:
 
@@ -330,7 +330,7 @@ If you need to create your own Visibility ValueConverter's then the `MvxBaseVisi
 
 **Note:** In addition to the `Visibility` properties that are available on all `UIElement`s within Xaml, MvvmCross also provides a `Visible` custom binding - allowing ViewModel properties of type `Boolean` to be bound directly to the UI visibility without using the `VisibilityConverter` - e.g.:
 
-        mvx:Bi.nd="Visible VMProperty"
+        mvx:Bind="Visible VMProperty"
 
 
 ### The Mvx Color ValueConverters
@@ -375,7 +375,7 @@ To use Color on each platform - for example, with a ViewModel property `public M
 
   or:
      
-        mvx:Bi.nd="Fill NativeColor(CurrentColor)"
+        mvx:Bind="Fill NativeColor(CurrentColor)"
           
 Note: to use the Color converters at design-time on the Windows platforms, you can include the design-time helper objects - `MvxColorDesignTimeHelper` - these can be used as:
 

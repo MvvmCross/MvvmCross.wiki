@@ -49,7 +49,7 @@ This means that, for example, a `DetailViewModel` constructor might now look lik
       // ...
     }
 
-This Dependency Injection is, of course, optional - you code can instead continue to use ServiceLocation if you prefer:
+This Dependency Injection is, of course, optional - your code can instead continue to use ServiceLocation if you prefer:
 
 
     public class DetailViewModel : MvxViewModel

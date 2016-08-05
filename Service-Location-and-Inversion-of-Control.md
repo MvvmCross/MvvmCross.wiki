@@ -469,7 +469,7 @@ However, if you feel the MvvmCross detection is wrong - if your app has some beh
             };
             var instance = MvxSimpleIoCContainer.Initialize(options);
 
-**Note:** in the event of recursion causing a stack overflow, some mobile runtimes will **not** throw a `StackOverlowException` - but will instead simply exit without warning - this situation can be hard to debug.
+**Note:** in the event of recursion causing a stack overflow, some mobile runtimes will **not** throw a `StackOverflowException` - but will instead simply exit without warning - this situation can be hard to debug.
 
 ### What if... I want advanced IoC features like child containers
 

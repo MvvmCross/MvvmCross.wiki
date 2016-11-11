@@ -110,10 +110,10 @@ To use this `AppDelegate` within MvvmCross, we need to:
 
 Together, this looks like:
 
-    using Cirrious.CrossCore;
-    using Cirrious.MvvmCross.Touch.Platform;
-    using Cirrious.MvvmCross.Touch.Views.Presenters;
-    using Cirrious.MvvmCross.ViewModels;
+    using MvvmCross.Core.ViewModels;
+    using MvvmCross.iOS.Platform;
+    using MvvmCross.iOS.Views.Presenters;
+    using MvvmCross.Platform;
     using Foundation;
     using UIKit;
 
@@ -128,7 +128,7 @@ Together, this looks like:
             {
                 window = new UIWindow(UIScreen.MainScreen.Bounds);
 
-                var presenter = new MvxTouchViewPresenter(this, window);
+                var presenter = new MvxIosViewPresenter(this, window);
 
                 var setup = new Setup(this, presenter);
                 setup.Initialize();

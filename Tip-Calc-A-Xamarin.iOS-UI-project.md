@@ -61,16 +61,16 @@ Most of this functionality is provided for you automatically. Within your iOS UI
 
 For `TipCalc` here's all that is needed in Setup.cs:
 
-    using Cirrious.MvvmCross.Touch.Platform;
     using TipCalc.Core;
-    using Cirrious.MvvmCross.Touch.Views.Presenters;
-    using Cirrious.MvvmCross.ViewModels;
+    using MvvmCross.Core.ViewModels;
+    using MvvmCross.iOS.Platform;
+    using MvvmCross.iOS.Views.Presenters;
 
     namespace TipCalc.UI.Touch
     {
 	    public class Setup : MvxIosSetup
 	    {
-		    public Setup (MvxApplicationDelegate appDelegate, IMvxTouchViewPresenter presenter)
+		    public Setup (MvxApplicationDelegate appDelegate, IMvxIosViewPresenter presenter)
 			    : base(appDelegate, presenter)
 		    {
 		    }

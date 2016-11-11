@@ -68,7 +68,7 @@ For `TipCalc` here's all that is needed in Setup.cs:
 
     namespace TipCalc.UI.Touch
     {
-	    public class Setup : MvxTouchSetup
+	    public class Setup : MvxIosSetup
 	    {
 		    public Setup (MvxApplicationDelegate appDelegate, IMvxTouchViewPresenter presenter)
 			    : base(appDelegate, presenter)

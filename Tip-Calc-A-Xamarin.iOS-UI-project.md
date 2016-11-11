@@ -96,7 +96,7 @@ To use this `AppDelegate` within MvvmCross, we need to:
 
    * create a new presenter - this is the class that will determine how Views are shown - for this sample, we choose a 'standard' one:
 
-			var presenter = new MvxTouchViewPresenter(this, window);
+			var presenter = new MvxIosViewPresenter(this, window);
 
    * create and call Initialize on a `Setup`:
 

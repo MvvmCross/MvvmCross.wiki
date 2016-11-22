@@ -42,7 +42,7 @@ Profile259 defines a small subset of .Net including:
 * System.Windows
 * System.Xml
 
-To see the full list of assemblies, look in C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETPortable\v4.5\Profile\Profile259
+To see the full list of assemblies, look in C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\\.NETPortable\v4.5\Profile\Profile259
 
 Importantly for us this Profile259 includes everything we need to build our Mvvm applications.
 

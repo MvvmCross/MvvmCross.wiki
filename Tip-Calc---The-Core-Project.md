@@ -103,8 +103,8 @@ Within MvvmCross, all ViewModels should inherit from `MvxViewModel`.
 
 So now create a ViewModels folder in our project, and in this folder add a new `TipViewModel` class like:
 
-    using Cirrious.MvvmCross.ViewModels;
-	using TipCalc.Core.Services;
+    using MvvmCross.Core.ViewModels;
+    using TipCalc.Core.Services;
 
     namespace TipCalc.Core.ViewModels
     {
@@ -245,11 +245,10 @@ For our Tip Calculation app:
 
 So here's what App.cs looks like:
 
-    using Cirrious.CrossCore;
-    using Cirrious.CrossCore.IoC;
-    using Cirrious.MvvmCross.ViewModels;
-	using TipCalc.Core.Services;
-	using TipCalc.Core.Viewmodels;
+    using MvvmCross.Core.ViewModels;
+    using MvvmCross.Platform;
+    using TipCalc.Core.Services;
+    using TipCalc.Core.ViewModels;
 
     namespace TipCalc.Core
     {

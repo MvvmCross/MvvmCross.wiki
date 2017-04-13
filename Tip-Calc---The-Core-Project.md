@@ -54,7 +54,7 @@ No-one really needs a `Class1` :)
 
 In the Package Manager Console, enter...
 
-    Install-Package MvvmCross.HotTuna.MvvmCrossLibraries
+    Install-Package MvvmCross
 
 ## Add the Tip Calculation service
 
